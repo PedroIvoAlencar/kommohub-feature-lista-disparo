@@ -1,0 +1,353 @@
+# KommoHub no servidor próprio, como recurso Docker Compose do Coolify.
+# O passo a passo — domínios, variáveis, migração e operação — está em
+# deploy/coolify/README.md. O docker-compose.yml ao lado é só de desenvolvimento.
+#
+# Tudo aqui tem rede, volumes e limites próprios, e nada abre porta no host: o
+# tráfego entra pelo Traefik do Coolify. O servidor é dividido com outras
+# aplicações, e o KommoHub não pode tomar recurso delas.
+#
+# A api roda em UMA réplica: sem Redis, o tempo real (SSE) e o despachante de
+# envios vivem no processo (cmd/api/main.go).
+
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    command: ["postgres", "-c", "shared_buffers=256MB", "-c", "max_connections=100"]
+    environment:
+      POSTGRES_USER: kommohub
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_POSTGRES}
+      POSTGRES_DB: kommohub
+      # Só na migração: a URL do banco de origem, para o pg_dump rodar daqui de
+      # dentro com o cliente da mesma versão do servidor. Vazia no dia a dia.
+      ORIGEM_DATABASE_URL: ${ORIGEM_DATABASE_URL:-}
+    volumes:
+      # O Postgres 18 guarda os dados num subdiretório por versão, dentro deste.
+      - kommohub-postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kommohub -d kommohub"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 1536M
+
+  # Mídia (fotos, áudios, anexos). O código fala S3; o Garage é o S3 deste
+  # servidor. O MinIO deixou de distribuir imagem pronta da edição livre.
+  garage:
+    image: dxflrs/garage:v2.3.0
+    restart: unless-stopped
+    command: ["/garage", "server", "--single-node", "--default-bucket"]
+    environment:
+      GARAGE_RPC_SECRET: ${SERVICE_HEX_64_GARAGERPC}
+      GARAGE_ADMIN_TOKEN: ${SERVICE_PASSWORD_GARAGEADMIN}
+      GARAGE_METRICS_TOKEN: ${SERVICE_PASSWORD_GARAGEMETRICS}
+      GARAGE_ALLOW_WORLD_READABLE_SECRETS: "true"
+      # O Garage exige id de chave no formato GK + 24 hex. O id não é segredo; o
+      # segredo é a chave abaixo, gerada pelo Coolify.
+      GARAGE_DEFAULT_ACCESS_KEY: GKab7b4cb6a54f934a975fefcc
+      GARAGE_DEFAULT_SECRET_KEY: ${SERVICE_HEX_64_GARAGESECRET}
+      GARAGE_DEFAULT_BUCKET: kommohub
+    volumes:
+      - kommohub-garage-meta:/var/lib/garage/meta
+      - kommohub-garage-data:/var/lib/garage/data
+      - type: bind
+        source: ./garage.toml
+        target: /etc/garage.toml
+        content: |
+          metadata_dir = "/var/lib/garage/meta"
+          data_dir = "/var/lib/garage/data"
+          db_engine = "lmdb"
+          replication_factor = 1
+          consistency_mode = "consistent"
+          compression_level = 1
+          block_size = "1M"
+          rpc_bind_addr = "[::]:3901"
+          rpc_secret_file = "env:GARAGE_RPC_SECRET"
+          bootstrap_peers = []
+
+          [s3_api]
+          # A região entra na assinatura das URLs: a api usa a mesma (AWS_REGION).
+          s3_region = "garage"
+          api_bind_addr = "[::]:3900"
+          # Endereço público no formato bucket.domínio — kommohub.midia.zielhub.com.
+          # O SDK da AWS monta assim sozinho quando recebe AWS_ENDPOINT_URL_S3.
+          # MIDIA_PUBLICA existe para o ambiente de homologação ter a SUA mídia
+          # (midia-homol.zielhub.com); sem a variável, nada muda em produção.
+          root_domain = ".${MIDIA_PUBLICA:-midia.zielhub.com}"
+
+          [s3_web]
+          bind_addr = "[::]:3902"
+          root_domain = ".web.garage.localhost"
+
+          [admin]
+          api_bind_addr = "[::]:3903"
+          admin_token_file = "env:GARAGE_ADMIN_TOKEN"
+          metrics_token_file = "env:GARAGE_METRICS_TOKEN"
+    healthcheck:
+      test: ["CMD", "/garage", "stats", "-a"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+
+  migrador:
+    build:
+      context: .
+      dockerfile: deploy/coolify/Dockerfile
+      target: migrador
+    restart: "no"
+    exclude_from_hc: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://kommohub:${SERVICE_PASSWORD_POSTGRES}@postgres:5432/kommohub?sslmode=disable
+      MIGRADOR_ORIGEM: coolify
+      # "1" só no primeiro deploy de uma instalação nova: carrega a base da v1
+      # num banco vazio. Fora disso, banco vazio é erro (volume perdido).
+      MIGRADOR_CRIAR_BASE: ${MIGRADOR_CRIAR_BASE:-}
+
+  api:
+    build:
+      context: .
+      dockerfile: deploy/coolify/Dockerfile
+      target: api
+    restart: unless-stopped
+    # O desligamento espera os streams de tempo real por até 30 s
+    # (cmd/api/main.go); o padrão de 10 s do Docker mataria no meio.
+    stop_grace_period: 35s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      garage:
+        condition: service_healthy
+      migrador:
+        condition: service_completed_successfully
+    # A api grava e assina no endereço público da mídia. Este atalho leva esse
+    # nome ao próprio servidor (o Traefik), sem depender de o roteador da
+    # hospedagem aceitar sair e voltar pelo IP público.
+    extra_hosts:
+      - "kommohub.${MIDIA_PUBLICA:-midia.zielhub.com}:host-gateway"
+    environment:
+      APP_ENV: production
+      LOG_LEVEL: info
+      HTTP_ADDR: ":8080"
+      SCHEMA_BANCO: producao
+      PUBLIC_API_URL: ${PUBLIC_API_URL:-https://kommohub.zielhub.com/api}
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://kommohub.zielhub.com}
+      DATABASE_URL: postgres://kommohub:${SERVICE_PASSWORD_POSTGRES}@postgres:5432/kommohub?sslmode=disable
+      # Os três vêm do SSM da instalação na AWS, idênticos: SECRETS_KEY_V1
+      # decifra as credenciais dos clientes, JWT_SECRET mantém as sessões.
+      JWT_SECRET: ${JWT_SECRET}
+      MASTER_KEY: ${MASTER_KEY}
+      SECRETS_KEY_V1: ${SECRETS_KEY_V1}
+      MIDIA_BUCKET: kommohub
+      AWS_ENDPOINT_URL_S3: https://${MIDIA_PUBLICA:-midia.zielhub.com}
+      AWS_REGION: garage
+      AWS_ACCESS_KEY_ID: GKab7b4cb6a54f934a975fefcc
+      AWS_SECRET_ACCESS_KEY: ${SERVICE_HEX_64_GARAGESECRET}
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      AWS_EC2_METADATA_DISABLED: "true"
+      # Os serviços de integração desta instalação, pela rede interna, e o
+      # segredo que assina a conversa com cada um (o mesmo do lado do serviço).
+      # Vazio, só o Mercado Livre. A OLX entra por variável (na homol) até o
+      # chat e os leads dela estarem prontos: ligada, ela já toma o webhook do
+      # chat do vendedor.
+      INTEGRACOES: ${INTEGRACOES:-mercadolivre=http://integracao-mercadolivre:8081}
+      # O Hermes (os modelos da ZielHub no LiteLLM do ambiente zielhub). Vazio,
+      # o card some da página de integrações. A chave é a virtual do LiteLLM
+      # para a instalação; cada conta pode colar a sua no card.
+      HERMES_BASE_URL: ${HERMES_BASE_URL:-}
+      HERMES_API_KEY: ${HERMES_API_KEY:-}
+      HERMES_MODELO_RAPIDO: ${HERMES_MODELO_RAPIDO:-}
+      # A chave de administrador do LiteLLM: com ela, cada conta que liga o
+      # Hermes ganha uma chave virtual só dela, gerada pelo KommoHub.
+      HERMES_CHAVE_ADMIN: ${HERMES_CHAVE_ADMIN:-}
+      SEGREDO_INTEGRACAO_MERCADOLIVRE: ${SERVICE_PASSWORD_64_INTEGRACAOML}
+      SEGREDO_INTEGRACAO_OLX: ${SERVICE_PASSWORD_64_INTEGRACAOOLX}
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 1G
+
+  web:
+    build:
+      context: .
+      dockerfile: deploy/coolify/Dockerfile.web
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/healthz || exit 1"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
+
+  # Na AWS, o EventBridge disparava o tick a cada 5 min e a varredura a cada 20.
+  # Aqui o relógio também faz o backup diário (banco e mídia) no seu volume.
+  relogio:
+    build:
+      context: .
+      dockerfile: deploy/coolify/Dockerfile
+      target: relogio
+    restart: unless-stopped
+    volumes:
+      - kommohub-backups:/backups
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrador:
+        condition: service_completed_successfully
+    extra_hosts:
+      - "kommohub.${MIDIA_PUBLICA:-midia.zielhub.com}:host-gateway"
+    environment:
+      # "desligado" no ensaio da migração (ver deploy/coolify/README.md).
+      RELOGIO: ${RELOGIO:-ligado}
+      TZ: UTC
+      APP_ENV: production
+      LOG_LEVEL: info
+      SCHEMA_BANCO: producao
+      PUBLIC_API_URL: ${PUBLIC_API_URL:-https://kommohub.zielhub.com/api}
+      DATABASE_URL: postgres://kommohub:${SERVICE_PASSWORD_POSTGRES}@postgres:5432/kommohub?sslmode=disable
+      JWT_SECRET: ${JWT_SECRET}
+      MASTER_KEY: ${MASTER_KEY}
+      SECRETS_KEY_V1: ${SECRETS_KEY_V1}
+      MIDIA_BUCKET: kommohub
+      AWS_ENDPOINT_URL_S3: https://${MIDIA_PUBLICA:-midia.zielhub.com}
+      AWS_REGION: garage
+      AWS_ACCESS_KEY_ID: GKab7b4cb6a54f934a975fefcc
+      AWS_SECRET_ACCESS_KEY: ${SERVICE_HEX_64_GARAGESECRET}
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      AWS_EC2_METADATA_DISABLED: "true"
+      # Os serviços de integração desta instalação, pela rede interna, e o
+      # segredo que assina a conversa com cada um (o mesmo do lado do serviço).
+      # Vazio, só o Mercado Livre. A OLX entra por variável (na homol) até o
+      # chat e os leads dela estarem prontos: ligada, ela já toma o webhook do
+      # chat do vendedor.
+      INTEGRACOES: ${INTEGRACOES:-mercadolivre=http://integracao-mercadolivre:8081}
+      # O Hermes (os modelos da ZielHub no LiteLLM do ambiente zielhub). Vazio,
+      # o card some da página de integrações. A chave é a virtual do LiteLLM
+      # para a instalação; cada conta pode colar a sua no card.
+      HERMES_BASE_URL: ${HERMES_BASE_URL:-}
+      HERMES_API_KEY: ${HERMES_API_KEY:-}
+      HERMES_MODELO_RAPIDO: ${HERMES_MODELO_RAPIDO:-}
+      # A chave de administrador do LiteLLM: com ela, cada conta que liga o
+      # Hermes ganha uma chave virtual só dela, gerada pelo KommoHub.
+      HERMES_CHAVE_ADMIN: ${HERMES_CHAVE_ADMIN:-}
+      SEGREDO_INTEGRACAO_MERCADOLIVRE: ${SERVICE_PASSWORD_64_INTEGRACAOML}
+      SEGREDO_INTEGRACAO_OLX: ${SERVICE_PASSWORD_64_INTEGRACAOOLX}
+      # Só na migração, para o importar-midia. Vazios no dia a dia.
+      ORIGEM_BUCKET: ${ORIGEM_BUCKET:-}
+      ORIGEM_AWS_ACCESS_KEY_ID: ${ORIGEM_AWS_ACCESS_KEY_ID:-}
+      ORIGEM_AWS_SECRET_ACCESS_KEY: ${ORIGEM_AWS_SECRET_ACCESS_KEY:-}
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+
+  # Integração com o Mercado Livre — um serviço próprio (docs/decisoes.md §14,
+  # docs/integracoes.md). A 8080 recebe o retorno da autorização e as
+  # notificações do Mercado Livre e é a ÚNICA porta com domínio
+  # (https://kommohub.zielhub.com/integracao-mercadolivre:8080). A 8081 é a do
+  # núcleo e só existe na rede interna. As migrations do schema dele rodam
+  # na partida do próprio serviço.
+  integracao-mercadolivre:
+    build:
+      context: .
+      dockerfile: deploy/coolify/Dockerfile
+      target: integracao-mercadolivre
+    restart: unless-stopped
+    stop_grace_period: 20s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrador:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "/integracao-mercadolivre", "saude"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    environment:
+      APP_ENV: production
+      LOG_LEVEL: info
+      HTTP_ADDR: ":8080"
+      HTTP_INTERNO_ADDR: ":8081"
+      # 5 conexões: o Postgres é o mesmo da api, do tick e da varredura.
+      DATABASE_URL: postgres://kommohub:${SERVICE_PASSWORD_POSTGRES}@postgres:5432/kommohub?sslmode=disable&pool_max_conns=5
+      NUCLEO_URL: http://api:8080
+      SEGREDO_NUCLEO: ${SERVICE_PASSWORD_64_INTEGRACAOML}
+      # Sela os tokens dos vendedores e os segredos dos apps. Trocar esta
+      # chave obriga todas as contas a reconectar o Mercado Livre.
+      CHAVE_SEGREDOS: ${SERVICE_HEX_64_INTEGRACAOMLCHAVE}
+      URL_PUBLICA: ${URL_PUBLICA_MERCADOLIVRE:-https://kommohub.zielhub.com/integracao-mercadolivre}
+      URL_PAINEL: ${URL_PAINEL:-https://kommohub.zielhub.com}
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 192M
+
+  # Integração com a OLX — o mesmo desenho do Mercado Livre. A 8080 recebe o
+  # retorno da autorização e os webhooks do chat, dos leads e do status dos
+  # anúncios, e é a ÚNICA porta com domínio
+  # (https://kommohub.zielhub.com/integracao-olx:8080). A 8081 é a do núcleo.
+  # A OLX não assina os webhooks: o segredo vai na URL de cada conexão, e
+  # OLX_IPS_PERMITIDOS (vazio = desligado) restringe a origem.
+  integracao-olx:
+    build:
+      context: .
+      dockerfile: deploy/coolify/Dockerfile
+      target: integracao-olx
+    restart: unless-stopped
+    stop_grace_period: 20s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrador:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "/integracao-olx", "saude"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    environment:
+      APP_ENV: production
+      LOG_LEVEL: info
+      HTTP_ADDR: ":8080"
+      HTTP_INTERNO_ADDR: ":8081"
+      DATABASE_URL: postgres://kommohub:${SERVICE_PASSWORD_POSTGRES}@postgres:5432/kommohub?sslmode=disable&pool_max_conns=5
+      NUCLEO_URL: http://api:8080
+      SEGREDO_NUCLEO: ${SERVICE_PASSWORD_64_INTEGRACAOOLX}
+      # Sela os tokens, os segredos dos apps e os das URLs dos webhooks.
+      # Trocar esta chave obriga todas as contas a reconectar a OLX.
+      CHAVE_SEGREDOS: ${SERVICE_HEX_64_INTEGRACAOOLXCHAVE}
+      URL_PUBLICA: ${URL_PUBLICA_OLX:-https://kommohub.zielhub.com/integracao-olx}
+      URL_PAINEL: ${URL_PAINEL:-https://kommohub.zielhub.com}
+      OLX_IPS_PERMITIDOS: ${OLX_IPS_PERMITIDOS:-}
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
+
+volumes:
+  kommohub-postgres:
+  kommohub-garage-meta:
+  kommohub-garage-data:
+  kommohub-backups:

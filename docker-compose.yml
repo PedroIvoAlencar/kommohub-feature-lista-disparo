@@ -1,0 +1,147 @@
+# Ambiente de desenvolvimento completo. `make up` sobe tudo.
+# Nada aqui vai para produção — produção é ECS Fargate, ver deploy/terraform.
+
+name: kommohub
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: kommohub
+      POSTGRES_PASSWORD: kommohub
+      POSTGRES_DB: kommohub
+    ports: ["${PORT_POSTGRES:-5432}:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kommohub -d kommohub"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports: ["${PORT_REDIS:-6379}:6379"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Roda as migrations e sai. Todo mundo que precisa do schema espera por ele.
+  migrate:
+    build: { context: ., target: dev }
+    entrypoint: ["go", "run", "./cmd/migrate", "up"]
+    working_dir: /src
+    env_file: [.env]
+    volumes:
+      - .:/src
+      - gomod:/go/pkg/mod
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  # Carrega os dados de exemplo e, junto, dá senha ao role da aplicação — a
+  # migration não define senha de propósito, porque migration não é lugar de
+  # segredo (em produção o RDS usa autenticação IAM).
+  #
+  # Essa senha importa mais do que parece: a API conecta como kommohub_app, que
+  # não tem BYPASSRLS, e é isso que faz o Row-Level Security valer. Conectar
+  # como o dono das tabelas faria o Postgres ignorar todas as policies em
+  # silêncio — o isolamento entre clientes continuaria configurado e não
+  # protegeria nada.
+  #
+  # A senha vive só no dev_seed.sql. Se mudar lá, mude o DATABASE_URL do .env.
+  dev-setup:
+    image: postgres:16-alpine
+    environment:
+      PGPASSWORD: kommohub
+    entrypoint:
+      - sh
+      - -c
+      - |
+        set -e
+        psql -h postgres -U kommohub -d kommohub -v ON_ERROR_STOP=1 -f /seed/dev_seed.sql
+        echo "ambiente de desenvolvimento pronto"
+    volumes:
+      - ./migrations/seed:/seed:ro
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  api:
+    build: { context: ., target: dev }
+    command: ["-c", ".air.api.toml"]
+    working_dir: /src
+    env_file: [.env]
+    ports: ["${PORT_API:-8080}:8080"]
+    volumes:
+      - .:/src
+      - gomod:/go/pkg/mod
+    depends_on:
+      postgres:   { condition: service_healthy }
+      redis:      { condition: service_healthy }
+      dev-setup:  { condition: service_completed_successfully }
+
+  worker:
+    build: { context: ., target: dev }
+    command: ["-c", ".air.worker.toml"]
+    working_dir: /src
+    env_file: [.env]
+    volumes:
+      - .:/src
+      - gomod:/go/pkg/mod
+    depends_on:
+      postgres:   { condition: service_healthy }
+      redis:      { condition: service_healthy }
+      dev-setup:  { condition: service_completed_successfully }
+
+  # Simula o servidor uazapi: aceita envios, entrega webhooks de volta na API
+  # e finge o fluxo de QR code. Dá para exercitar o pipeline inteiro sem WhatsApp real.
+  uazapi-stub:
+    build: { context: ., target: dev }
+    command: ["-c", ".air.stub.toml"]
+    working_dir: /src
+    env_file: [.env]
+    ports: ["${PORT_STUB:-8090}:8090"]
+    volumes:
+      - .:/src
+      - gomod:/go/pkg/mod
+
+  web:
+    image: node:24-alpine
+    working_dir: /app
+    command: ["sh", "-c", "npm install && npm run dev -- --host 0.0.0.0"]
+    environment:
+      # Quem chama é o servidor do Vite, de dentro da rede do compose — por isso
+      # o nome do serviço, e não "localhost", que aqui seria o próprio web.
+      VITE_API_PROXY_TARGET: http://api:8080
+    ports: ["${PORT_WEB:-5173}:5173"]
+    volumes:
+      - ./web:/app
+      - webmodules:/app/node_modules
+
+  # Painel das filas: o que está agendado, o que falhou, o que está em retry.
+  #
+  # O asynqmon só publica imagem amd64, então em Mac com Apple Silicon ele roda
+  # emulado. É um painel de leitura — a lentidão da emulação não incomoda, e não
+  # vale manter um Dockerfile próprio só para isso.
+  asynqmon:
+    image: hibiken/asynqmon:latest
+    platform: linux/amd64
+    command: ["--redis-addr=redis:6379"]
+    ports: ["${PORT_FILAS:-8081}:8080"]
+    depends_on:
+      redis: { condition: service_healthy }
+
+  # Caixa de entrada falsa para os e-mails de reset de senha e alertas.
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["${PORT_EMAIL:-8025}:8025", "${PORT_SMTP:-1025}:1025"]
+
+volumes:
+  pgdata:
+  redisdata:
+  gomod:
+  webmodules:

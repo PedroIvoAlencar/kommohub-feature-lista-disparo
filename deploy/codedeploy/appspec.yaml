@@ -1,0 +1,29 @@
+# AppSpec do deploy blue/green do serviço `api` no ECS.
+#
+# O placeholder __TASK_DEFINITION_ARN__ é substituído pelo workflow
+# .github/workflows/deploy-prod.yml pela revisão que o `terraform apply` acabou
+# de registrar. A task definition não é montada aqui de propósito: quem conhece
+# as variáveis de ambiente e as referências do Secrets Manager é o Terraform
+# (deploy/terraform/modules/ecs), e duas fontes da verdade para isso divergem
+# em semanas.
+#
+# O worker não aparece neste arquivo — ele não fica atrás de load balancer,
+# então não tem tráfego a deslocar e é implantado com rolling update comum.
+
+version: 0.0
+
+Resources:
+  - TargetService:
+      Type: AWS::ECS::Service
+      Properties:
+        TaskDefinition: "__TASK_DEFINITION_ARN__"
+        LoadBalancerInfo:
+          # Precisam bater com o bloco load_balancer do aws_ecs_service e com o
+          # nome do container na task definition.
+          ContainerName: "api"
+          ContainerPort: 8080
+        PlatformVersion: "LATEST"
+# Hooks (BeforeInstall, AfterAllowTestTraffic, ...) entrariam aqui apontando
+# para funções Lambda de validação. Enquanto não existirem, a validação é o
+# health check do target group em /healthz mais os alarmes de rollback
+# configurados no deployment group.

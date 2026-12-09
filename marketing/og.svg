@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#FBFAF8"/>
+  <rect x="0" y="0" width="1200" height="6" fill="#1B44C8"/>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+    <text x="80" y="118" font-size="21" font-weight="700" letter-spacing="-0.6" fill="#0F1317">Ziel<tspan fill="#1B44C8">Hub</tspan></text>
+    <text x="80" y="252" font-size="66" font-weight="700" letter-spacing="-2.4" fill="#0F1317">Um agente de IA que atende no</text>
+    <text x="80" y="326" font-size="66" font-weight="700" letter-spacing="-2.4" fill="#0F1317">WhatsApp e move o card sozinho</text>
+    <text x="80" y="398" font-size="27" fill="#3A424C">Para quem já usa Kommo CRM. Sem trocar de CRM.</text>
+  </g>
+  <g font-family="SF Mono, Menlo, monospace" font-size="17">
+    <rect x="80" y="470" width="252" height="42" rx="4" fill="#E9F2EE"/>
+    <text x="98" y="497" fill="#13614A">campo preenchido</text>
+    <rect x="348" y="470" width="212" height="42" rx="4" fill="#E9F2EE"/>
+    <text x="366" y="497" fill="#13614A">card movido</text>
+    <rect x="576" y="470" width="212" height="42" rx="4" fill="#E9F2EE"/>
+    <text x="594" y="497" fill="#13614A">tarefa criada</text>
+    <rect x="804" y="470" width="264" height="42" rx="4" fill="#FAEDE8"/>
+    <text x="822" y="497" fill="#A8371A">passou para humano</text>
+  </g>
+</svg>

@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * ── Tokens de design do ZielHub ──────────────────────────────────────────────
+ *
+ * Única fonte de verdade das cores. `tailwind.config.ts` só as consome.
+ * Formato: canais HSL sem a função `hsl()`, para que o Tailwind possa injetar
+ * o canal alfa (`bg-primary/10`).
+ *
+ * A regra da paleta: controles são monocromáticos (tinta sobre superfície) e
+ * cor significa UMA coisa — quem conduz a conversa (IA violeta, equipe azul,
+ * aguardando âmbar) ou um estado (sucesso, perigo). O índigo da marca vive só
+ * no logotipo. Todo par texto/fundo daqui é verificado por
+ * `src/test/contraste-tokens.test.ts`: texto ≥ 4,5:1, componente ≥ 3:1.
+ */
+
+@layer base {
+  :root {
+    /* Fonte do sistema: é uma ferramenta de oito horas por dia; a identidade
+     * fica na cor de condução e na voz do texto, não numa webfont. */
+    --font-sans:
+      ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+      'Helvetica Neue', Arial, sans-serif;
+    --font-mono:
+      ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+    --radius: 0.625rem;
+
+    /* Superfícies: canvas (fundo do app) < surface (cards, listas) < muted
+     * (hover, balão do lead, linha selecionada). */
+    --canvas: 220 20% 97.1%; /* #F6F7F9 */
+    --background: 0 0% 100%; /* #FFFFFF */
+    --foreground: 222.9 13.7% 10%; /* #16181D */
+    --card: 0 0% 100%;
+    --card-foreground: 222.9 13.7% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.9 13.7% 10%;
+
+    --muted: 216 16.1% 93.9%; /* #EDEFF2 */
+    --muted-foreground: 221.7 11.4% 39.4%; /* #596070 — 6,30:1 no branco */
+    --accent: 216 16.1% 93.9%;
+    --accent-foreground: 222.9 13.7% 10%;
+    --secondary: 216 16.1% 93.9%;
+    --secondary-foreground: 222.9 13.7% 10%;
+
+    /* Divisória decorativa (border) ≠ borda de campo (input): a segunda
+     * identifica um controle e precisa de 3:1 (3,17:1 no branco). */
+    --border: 217.5 14.3% 89% /* #DFE2E7 */;
+    --input: 219 9.3% 58%; /* #8A919E */
+    --ring: 222.9 13.7% 10%;
+
+    /* "Primário" é tinta: o botão principal é a cor do texto. O índigo da
+     * marca não compete com o violeta da IA. */
+    --primary: 222.9 13.7% 10%; /* #16181D — 17,76:1 */
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 220 12% 19.6%; /* #2C3038 */
+    --primary-subtle: 216 16.1% 93.9%;
+
+    /* Marca: só logotipo, favicon e login. */
+    --brand: 243.4 75.4% 58.6%; /* #4F46E5 — 6,29:1 com branco */
+    --brand-foreground: 0 0% 100%;
+
+    /* Fundo atrás de diálogos e gavetas: sempre escurece, nos dois temas. */
+    --scrim: 0 0% 0%;
+    --scrim-opacity: 0.45;
+
+    /* Quem conduz a conversa. Cada valor serve de texto sobre o branco e
+     * sobre o próprio subtle (≥ 4,5:1), e de trilho/fundo (≥ 3:1). */
+    --ai: 263 68.9% 46.7%; /* #6425C9 — 7,92:1 branco, 6,97:1 no subtle */
+    --ai-foreground: 0 0% 100%;
+    --ai-subtle: 258.7 88.9% 96.5%; /* #F3EEFE */
+
+    --equipe: 220.2 75.5% 44.9%; /* #1C55C9 — 6,58:1 branco */
+    --equipe-foreground: 0 0% 100%;
+    --equipe-subtle: 219 90.9% 95.7%; /* #EAF1FE */
+
+    /* Estados. O âmbar significa UMA coisa: precisa de ação humana. */
+    --warning: 30.9 91.7% 28.2%; /* #8A4A06 — 6,86:1 branco */
+    --warning-foreground: 0 0% 100%;
+    --warning-subtle: 36.4 93.3% 94.1%; /* #FEF3E2 */
+
+    --success: 150.7 75.4% 23.9%; /* #0F6B3E — 6,58:1 branco */
+    --success-foreground: 0 0% 100%;
+    --success-subtle: 148 45.5% 93.5%; /* #E7F6EE */
+
+    --destructive: 4.2 76.5% 40%; /* #B42318 — 5,75:1 no subtle */
+    --destructive-foreground: 0 0% 100%;
+    --destructive-subtle: 6.3 82.6% 95.5%; /* #FDECEA */
+
+    /* Sidebar: segue o tema (a barra escura fixa era herança de template e
+     * reprovava contraste no claro). */
+    --sidebar: 0 0% 100%;
+    --sidebar-foreground: 222.9 13.7% 10%;
+    --sidebar-muted: 221.7 11.4% 39.4%;
+    --sidebar-section: 221.7 11.4% 39.4%;
+    --sidebar-border: 217.5 14.3% 89%;
+    --sidebar-accent: 216 16.1% 93.9%;
+    --sidebar-accent-foreground: 222.9 13.7% 10%;
+  }
+
+  .dark {
+    --canvas: 216 14.3% 6.9%; /* #0F1114 */
+    --background: 222.9 13.2% 10.4%; /* #17191E */
+    --foreground: 220 18.7% 93.7%; /* #ECEEF2 — 15,14:1 */
+    --card: 222.9 13.2% 10.4%;
+    --card-foreground: 220 18.7% 93.7%;
+    --popover: 222.9 13.2% 10.4%;
+    --popover-foreground: 220 18.7% 93.7%;
+
+    --muted: 222 12.8% 15.3%; /* #22252C */
+    --muted-foreground: 220 10.7% 67.1%; /* #A2A8B4 — 7,37:1 */
+    --accent: 222 12.8% 15.3%;
+    --accent-foreground: 220 18.7% 93.7%;
+    --secondary: 222 12.8% 15.3%;
+    --secondary-foreground: 220 18.7% 93.7%;
+
+    --border: 220 11.8% 20%; /* #2D3139 */
+    --input: 219 8.5% 46.3%; /* #6C7380 — 3,69:1 */
+    --ring: 220 18.7% 93.7%;
+
+    --primary: 220 18.7% 93.7%; /* tinta clara sobre fundo escuro */
+    --primary-foreground: 222.9 13.2% 10.4%;
+    --primary-hover: 220 12% 85.3%; /* #D5D8DE */
+    --primary-subtle: 222 12.8% 15.3%;
+
+    --brand: 243.4 75.4% 58.6%;
+    --brand-foreground: 0 0% 100%;
+
+    --scrim: 0 0% 0%;
+    --scrim-opacity: 0.6;
+
+    --ai: 256.1 94.7% 85.3%; /* #C9B6FD — 9,71:1 na superfície */
+    --ai-foreground: 222.9 13.2% 10.4%;
+    --ai-subtle: 252.8 41.6% 22.2%; /* #2B2150 */
+
+    --equipe: 217.8 93.7% 81.4%; /* #A3C4FC — 9,93:1 */
+    --equipe-foreground: 222.9 13.2% 10.4%;
+    --equipe-subtle: 218.8 52.6% 19%; /* #17294A */
+
+    --warning: 36.9 95.7% 72.4%; /* #FCC875 — 11,44:1 */
+    --warning-foreground: 222.9 13.2% 10.4%;
+    --warning-subtle: 37.1 56.8% 14.5%; /* #3A2A10 */
+
+    --success: 145.8 56.4% 67.6%; /* #7EDBA6 — 10,53:1 */
+    --success-foreground: 222.9 13.2% 10.4%;
+    --success-subtle: 150.9 49.3% 13.9%; /* #123524 */
+
+    --destructive: 4.3 96.1% 80%; /* #FDA29B — 9,06:1 */
+    --destructive-foreground: 222.9 13.2% 10.4%;
+    --destructive-subtle: 4.7 45.2% 16.5%; /* #3D1A17 */
+
+    --sidebar: 222.9 13.2% 10.4%;
+    --sidebar-foreground: 220 18.7% 93.7%;
+    --sidebar-muted: 220 10.7% 67.1%;
+    --sidebar-section: 220 10.7% 67.1%;
+    --sidebar-border: 220 11.8% 20%;
+    --sidebar-accent: 222 12.8% 15.3%;
+    --sidebar-accent-foreground: 220 18.7% 93.7%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-canvas text-foreground font-sans antialiased;
+  }
+
+  /* Foco visível e consistente — o v1 não tinha nenhum. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Movimento é opcional: quem pediu menos movimento não recebe nenhum. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.35) transparent;
+  }
+
+  /* Contagens, horários e dinheiro alinham em coluna. */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}

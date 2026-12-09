@@ -1,0 +1,29 @@
+{
+  "id": "pedido:2000009834:paid",
+  "tipo": "pedido",
+  "conta_id": "9eb7497b-0750-4cd5-9013-e556f86f514d",
+  "conta_externa": "123456789",
+  "em": "2026-10-16T13:42:10Z",
+  "pedido": {
+    "id": "2000009834",
+    "pack_id": "2000004567",
+    "status": "paid",
+    "total": 79900,
+    "moeda": "BRL",
+    "link": "https://www.mercadolivre.com.br/vendas/2000009834/detalhe",
+    "itens": [
+      {
+        "item_id": "MLB4012345678",
+        "titulo": "Chácara 1.850 m² · Serra Azul (TN-362)",
+        "quantidade": 1,
+        "preco_unitario": 79900
+      }
+    ],
+    "comprador": {
+      "id": "987654321",
+      "usuario": "joao.compras88",
+      "nome": "João Batista"
+    },
+    "criado_em": "2026-10-16T13:40:00Z"
+  }
+}

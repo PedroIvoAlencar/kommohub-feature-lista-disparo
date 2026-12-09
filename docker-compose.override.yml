@@ -1,0 +1,19 @@
+﻿services:
+  migrador:
+    build:
+      context: .
+      target: dev
+    entrypoint: ["go", "run", "./cmd/migrador"]
+    working_dir: /src
+    env_file: [.env]
+    environment:
+      MIGRADOR_CRIAR_BASE: "1"
+    volumes:
+      - .:/src
+      - gomod:/go/pkg/mod
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  gomod:

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>API do KommoHub</title>
+    <meta name="description" content="Documentação da API do KommoHub para integrar sistemas de fora com uma conta." />
+    <style>
+      body { margin: 0; }
+      .carregando { font: 15px/1.5 system-ui, sans-serif; padding: 2rem; color: #555; }
+    </style>
+  </head>
+  <body>
+    <div id="app"><p class="carregando">Carregando a documentação…</p></div>
+    <script src="./scalar.js"></script>
+    <script>
+      // O guia usa {{BASE_URL}} nos exemplos: cada instalação serve a sua /docs,
+      // e o curl copiado já sai com o endereço desta.
+      fetch('./openapi.json', { cache: 'no-cache' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status)
+          return r.text()
+        })
+        .then(function (spec) {
+          document.getElementById('app').innerHTML = ''
+          Scalar.createApiReference('#app', {
+            content: spec.split('{{BASE_URL}}').join(location.origin + '/api'),
+            // Nada sai deste domínio: sem telemetria, sem o chat de IA do
+            // Scalar, sem fontes de CDN, sem o botão que abre o cliente deles
+            // e sem a barra que publica a doc na nuvem deles (Share/Deploy).
+            telemetry: false,
+            agent: { disabled: true },
+            mcp: { disabled: true },
+            showDeveloperTools: 'never',
+            withDefaultFonts: false,
+            hideClientButton: true,
+            hideDownloadButton: false,
+            defaultHttpClient: { targetKey: 'shell', clientKey: 'curl' },
+            authentication: { preferredSecurityScheme: 'apiKeyAuth' },
+          })
+        })
+        .catch(function (e) {
+          document.getElementById('app').innerHTML =
+            '<p class="carregando">Não consegui carregar a documentação (' + e.message +
+            '). Recarregue a página; se persistir, avise o suporte.</p>'
+        })
+    </script>
+  </body>
+</html>

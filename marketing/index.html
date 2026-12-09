@@ -1,0 +1,2302 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#090b16">
+
+<!-- O termo que a página disputa vem primeiro; a marca fecha. A marca é ZielHub,
+     não KommoHub: o domínio kommohub não é nosso, e nomear o produto com a marca
+     do outro seria construir tráfego sobre um problema jurídico. "para Kommo CRM"
+     descreve integração; "Kommo CRM" no nome seria outra coisa. -->
+<title>Agente de IA para Kommo CRM no WhatsApp | ZielHub</title>
+<meta name="description" content="O Salesbot segue roteiro. A ZielHub põe um agente de IA que entende a conversa, move o card no funil e preenche a ficha — dentro do seu Kommo CRM.">
+<link rel="canonical" href="https://kommohub.zielhub.com/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agente de IA para Kommo CRM no WhatsApp">
+<meta property="og:description" content="Um agente que entende a conversa, move o card e preenche a ficha — dentro do seu Kommo.">
+<meta property="og:url" content="https://kommohub.zielhub.com/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://kommohub.zielhub.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ZielHub — agente de IA para Kommo CRM no WhatsApp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kommohub.zielhub.com/og.png">
+
+<!-- Dados estruturados. SoftwareApplication descreve o produto; FAQPage é o que
+     disputa o People Also Ask das buscas sobre limitação do Salesbot. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "ZielHub",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "url": "https://kommohub.zielhub.com/",
+      "description": "Agente de IA no WhatsApp integrado ao Kommo CRM: responde o lead, move o card no funil, preenche campos da ficha e escala para humano.",
+      "offers": {"@type": "Offer", "priceCurrency": "BRL", "price": "197", "description": "Por número de WhatsApp conectado, com 1.000 conversas de IA inclusas. O provedor de WhatsApp é contratado à parte pelo cliente. 14 dias para testar sem cartão."}
+    },
+    {
+      "@type": "Organization",
+      "name": "ZielHub",
+      "url": "https://kommohub.zielhub.com/",
+      "sameAs": ["https://www.youtube.com/@zielhub-official"]
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Kommo na prática: configure seu CRM do zero e comece a vender hoje",
+      "description": "Configuração do Kommo CRM do zero: funil, etapas e o atendimento rodando.",
+      "thumbnailUrl": "https://kommohub.zielhub.com/img/yt-IW4RLH8T3fU.jpg",
+      "embedUrl": "https://www.youtube.com/embed/IW4RLH8T3fU",
+      "uploadDate": "2026-08-17T13:36:47-07:00",
+      "publisher": {"@type": "Organization", "name": "ZielHub"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qual a diferença entre o Salesbot do Kommo e um agente de IA?",
+          "acceptedAnswer": {"@type": "Answer", "text": "O Salesbot executa um roteiro: você desenha os passos e ele segue. Funciona bem enquanto o lead responde o esperado e trava quando ele foge do script. Um agente de IA lê a conversa inteira e decide o que fazer — responder, mover o card, preencher um campo ou chamar um humano — sem que cada caminho tenha sido desenhado antes."}
+        },
+        {
+          "@type": "Question",
+          "name": "Preciso trocar de CRM para usar a ZielHub?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Não. A ZielHub trabalha dentro do Kommo: lê os funis, etapas, campos e tags da sua conta e escreve de volta neles. O seu CRM continua sendo o Kommo, com os mesmos cards e os mesmos relatórios."}
+        },
+        {
+          "@type": "Question",
+          "name": "Preciso da API oficial do WhatsApp?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Não é obrigatório. A conexão roda na uazapi, que você contrata direto — por QR code, como no WhatsApp Web. E se a sua operação já tem a API oficial da Meta, dá para usar em coexistência: o número segue no oficial e o agente atende junto, sem trocar de número nem perder o histórico."}
+        },
+        {
+          "@type": "Question",
+          "name": "E se a IA falar besteira com um cliente?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Ela para quando um humano assume. Se alguém responder pelo painel ou pelo próprio celular, a conversa passa para a pessoa e a IA silencia até ser devolvida. Também há horário de atendimento e palavras de opt-out."}
+        },
+        {
+          "@type": "Question",
+          "name": "Funciona para agência com vários clientes?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Sim. Cada cliente é uma conta separada, com o próprio Kommo, o próprio WhatsApp e o próprio agente — e uma tela mostra o status de todas ao mesmo tempo, sem precisar entrar em nenhuma. A configuração de uma conta bem montada pode ser replicada para as outras."}
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto custa?",
+          "acceptedAnswer": {"@type": "Answer", "text": "R$ 197 por mês por número de WhatsApp conectado, com 1.000 conversas de IA inclusas, e R$ 0,10 por conversa adicional. Contas de cliente são ilimitadas no mesmo painel — o que se cobra é o número conectado. O provedor de WhatsApp fica por sua conta: você contrata a uazapi direto, ou usa a API oficial da Meta que já tem, em coexistência. São 14 dias para testar sem cartão."}
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet">
+
+<style>
+/* ------------------------------------------------------------------ tokens
+   Paleta de marca ZielHub, sempre em tema escuro: fundo quase preto com
+   tingimento navy (#191e3a) em vez de cinza neutro. Um par claro de acento —
+   #4fc0db → #1e84c2 — carrega links, ícones, bordas e glow (área pequena,
+   ótimo contraste sobre fundo escuro). Um par escuro — #1e84c2 → #004a84 —
+   carrega o botão principal (área grande de texto, precisa do fim mais
+   escuro do gradiente para o branco ler bem). O verde e o terracota
+   continuam fora da paleta de marca: são semântica (o que o agente já
+   executou no Kommo / quando ele passou para humano), não identidade — verde
+   de marca aqui seria imitar o WhatsApp. */
+:root {
+  --papel:      #090b16;
+  --superficie: #12162a;
+  --tinta:      #f3f6fb;
+  --tinta-2:    #c7cede;
+  --suave:      #8d96b3;
+  --linha:      rgba(160, 174, 210, 0.16);
+  --linha-2:    rgba(160, 174, 210, 0.09);
+
+  --acento:      #4fc0db;
+  --acento-2:    #1e84c2;
+  --acento-luz:  rgba(79, 192, 219, 0.10);
+  --marca-clara: linear-gradient(130.3deg, #4fc0db 0%, #1e84c2 100%);
+  --marca-cta:   linear-gradient(130.3deg, #1e84c2 -20%, #004a84 100%);
+
+  --sinal:      #e2916e;
+  --sinal-luz:  rgba(226, 145, 110, 0.14);
+  --feito:      #5db897;
+  --feito-luz:  rgba(93, 184, 151, 0.14);
+
+  --titulo: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  --texto:  "Inter", "Segoe UI", Arial, sans-serif;
+  --dado:   "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --serifa: "Playfair Display", Georgia, "Iowan Old Style", serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: 17.5px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* O glow de marca da referência: preto nos cantos, azul vívido pulsando de um
+   canto. Fixo ao viewport — não ao documento — para o brilho ficar sempre no
+   mesmo lugar da tela enquanto a página rola por baixo dele, como um fundo de
+   estúdio, em vez de esticar e desbotar ao longo de uma página comprida. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(1000px 900px at 88% 84%, rgba(0, 91, 196, 0.55), transparent 62%),
+    radial-gradient(640px 640px at 96% 98%, rgba(79, 192, 219, 0.32), transparent 68%),
+    radial-gradient(760px 620px at 6% 2%, rgba(79, 192, 219, 0.10), transparent 60%),
+    var(--papel);
+  animation: deriva 24s ease-in-out infinite alternate;
+}
+
+/* O toque final: o glow nunca fica parado — deriva bem devagar, como uma luz
+   de estúdio respirando. O inset negativo dá margem de sobra para a
+   translação nunca revelar uma borda. */
+@keyframes deriva {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-2.5%, 2%) scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+}
+
+/* Só o respiro lateral. Com `padding` no atalho, esta classe zeraria o
+   padding-top das seções — que a usam junto — e a página inteira colaria. */
+.faixa { padding-left: clamp(20px, 5vw, 40px); padding-right: clamp(20px, 5vw, 40px); }
+.medida { max-width: 760px; margin: 0 auto; }
+
+/* Texto corrido quer coluna estreita, legível; grade, tabela, telas e cards
+   de preço querem mais ombro para respirar — por isso essas seções usam uma
+   medida maior em vez da coluna editorial padrão. */
+.medida.larga { max-width: 1040px; }
+
+h1, h2, h3, .botao, nav, .rotulo, th {
+  font-family: var(--titulo);
+}
+
+h1 {
+  font-size: clamp(34px, 6vw, 58px);
+  font-weight: 700;
+  letter-spacing: -0.008em;
+  line-height: 1.22;
+  text-transform: uppercase;
+  margin: 0 0 24px;
+}
+
+h2 {
+  font-size: clamp(24px, 3.6vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.004em;
+  line-height: 1.28;
+  text-transform: uppercase;
+  margin: 0 0 18px;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.006em;
+  margin: 0 0 6px;
+}
+
+p { margin: 0 0 18px; max-width: 62ch; }
+strong { font-weight: 600; }
+
+.rotulo {
+  font-family: var(--dado);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--suave);
+  margin: 0 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.rotulo::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 2px;
+  flex: 0 0 auto;
+  background: var(--marca-clara);
+  border-radius: 2px;
+}
+
+/* ------------------------------------------------------------------ topo */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid var(--linha);
+  padding-top: 14px;
+  padding-bottom: 14px;
+  background: rgba(9, 11, 22, 0.66);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.topo .medida {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.marca { display: inline-flex; align-items: center; }
+.logomark--topo { width: 46px; height: 46px; }
+
+.topo-direita { display: flex; align-items: center; gap: 26px; }
+
+/* "Entrar" some do meio da lista de âncoras e vira um botão próprio — é a
+   única opção do menu que muda de tela, o resto é rolagem na mesma página. O
+   traço separa as duas famílias de ação antes mesmo do botão chamar atenção
+   sozinho. */
+.topo-divisor { width: 1px; height: 22px; background: var(--linha); flex: 0 0 auto; }
+
+.entrar-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px 8px 12px;
+  border: 1px solid var(--linha);
+  border-radius: 20px;
+  color: var(--tinta);
+  font-family: var(--titulo);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.entrar-botao:hover { border-color: var(--acento); background: var(--acento-luz); color: var(--acento); }
+.icone-usuario { width: 17px; height: 17px; flex: 0 0 auto; }
+
+@media (max-width: 620px) {
+  .topo-direita nav, .topo-divisor { display: none; }
+}
+
+/* A palavra-chave do título quebra o registro de propósito: o resto da
+   frase é caixa alta e geométrica (Montserrat); ela é serifada, itálica e
+   minúscula (Playfair Display), como um grifo de caneta sobre o título
+   impresso. É onde a cor de marca mora — em nenhum outro texto corrido. */
+.grad {
+  font-family: var(--serifa);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.2em;
+  text-transform: none;
+  letter-spacing: 0;
+  background: var(--marca-clara);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+h1 .grad, h2 .grad { display: inline-block; }
+
+.logomark {
+  width: 27px;
+  height: 27px;
+  flex: 0 0 auto;
+  display: block;
+}
+
+.topo nav {
+  display: flex;
+  gap: 22px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.topo nav a { color: var(--suave); text-decoration: none; }
+.topo nav a:hover { color: var(--tinta); }
+
+/* ------------------------------------------------------------------ hero */
+.hero { padding-top: 76px; padding-bottom: 8px; }
+
+.hero .abertura {
+  font-size: clamp(19px, 2.6vw, 22px);
+  line-height: 1.5;
+  color: var(--tinta-2);
+  max-width: 30em;
+  margin-bottom: 32px;
+}
+
+.acoes-cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+.botao {
+  display: inline-block;
+  background: var(--marca-cta);
+  color: #FFFFFF;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding: 13px 24px;
+  border-radius: 3px;
+  text-decoration: none;
+  border: 1px solid var(--acento-2);
+}
+
+.botao:hover { filter: brightness(1.15); }
+
+.botao.vazado {
+  background: transparent;
+  color: var(--tinta);
+  border-color: var(--linha);
+}
+
+.botao.vazado:hover { border-color: var(--acento); color: var(--acento); filter: none; }
+
+a:focus-visible, .botao:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+
+.ressalva {
+  font-family: var(--dado);
+  font-size: 12px;
+  color: var(--suave);
+  margin: 18px 0 0;
+  letter-spacing: 0.02em;
+}
+
+/* --------------------------------------------------------- a transcrição
+   A peça central da página. O produto inteiro cabe num quadro: a esquerda é a
+   conversa que o lead vê no celular; a direita é o que o Kommo recebeu no mesmo
+   instante. Ninguém neste mercado mostra as duas coisas juntas. */
+.quadro {
+  position: relative;
+  overflow: hidden;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  padding: 26px 24px 24px;
+  margin: 46px 0 0;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+}
+
+.quadro::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--marca-clara);
+}
+
+/* A mesma grade da conversa, para os dois rótulos caírem exatamente sobre as
+   colunas que nomeiam. Sem `max-width: none` o seletor `p` genérico estreita a
+   linha e os rótulos colam um no outro. */
+.quadro-topo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 234px;
+  column-gap: 28px;
+  max-width: none;
+  font-family: var(--dado);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--suave);
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--linha-2);
+}
+
+.quadro-topo b { font-weight: 400; color: var(--feito); }
+
+.conversa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 234px;
+  column-gap: 28px;
+  row-gap: 16px;
+  align-items: start;
+}
+
+.fala {
+  border-left: 2px solid var(--linha);
+  padding: 2px 0 2px 15px;
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.fala .quem {
+  display: block;
+  font-family: var(--dado);
+  font-size: 10px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--suave);
+  margin-bottom: 5px;
+}
+
+.fala.ia { border-left-color: var(--acento); }
+.fala.ia .quem { color: var(--acento); }
+
+.efeitos { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+
+.efeitos li {
+  font-family: var(--dado);
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--feito);
+  background: var(--feito-luz);
+  border-radius: 3px;
+  padding: 6px 9px;
+}
+
+.efeitos li b { font-weight: 400; color: var(--tinta-2); display: block; margin-top: 2px; }
+
+.efeitos.humano li { color: var(--sinal); background: var(--sinal-luz); }
+
+.vazio { display: block; }
+
+@media (max-width: 700px) {
+  .conversa, .quadro-topo { grid-template-columns: 1fr; row-gap: 10px; }
+  .efeitos { margin-bottom: 12px; padding-left: 17px; }
+  .vazio { display: none; }
+}
+
+.quadro-nota {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--suave);
+  margin: 24px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--linha-2);
+  max-width: none;
+}
+
+/* ------------------------------------------------------------------ seções */
+section { padding-top: 84px; }
+
+.problema h2 { color: var(--tinta); }
+
+.trava {
+  border-left: 2px solid var(--sinal);
+  padding: 4px 0 4px 18px;
+  margin: 0 0 26px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--tinta-2);
+  max-width: 58ch;
+}
+
+/* Duas frases soltas, uma embaixo da outra, viram parede de texto. Lado a
+   lado — a partir de onde ainda sobra fôlego pra cada coluna respirar — lêem
+   como dois argumentos, não um parágrafo comprido cortado ao meio. */
+.prosa-grade {
+  display: grid;
+  gap: 6px 44px;
+  margin-top: 4px;
+}
+
+.prosa-grade p { margin: 0 0 18px; }
+
+@media (min-width: 760px) {
+  .prosa-grade { grid-template-columns: 1fr 1fr; }
+}
+
+/* ------------------------------------------------------------------ tabela */
+.rolagem { overflow-x: auto; margin: 30px 0 0; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--titulo);
+  font-size: 15px;
+}
+
+tbody tr { transition: background 160ms ease; }
+tbody tr:hover { background: var(--acento-luz); }
+
+th {
+  text-align: left;
+  font-family: var(--dado);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--suave);
+  padding: 0 16px 10px 0;
+  border-bottom: 1px solid var(--linha);
+  white-space: nowrap;
+}
+
+/* O cabeçalho da coluna ZielHub vira uma pastilha — é o comparativo da
+   página, o olho precisa achar o vencedor sem ler a tabela inteira. */
+th.coluna-nossa {
+  color: var(--tinta);
+  font-weight: 700;
+  background: var(--acento-luz);
+  padding: 8px 14px;
+  border-bottom: 2px solid var(--acento-2);
+  border-radius: 8px 8px 0 0;
+}
+
+td {
+  padding: 13px 16px 13px 0;
+  border-bottom: 1px solid var(--linha-2);
+  vertical-align: top;
+  line-height: 1.45;
+  color: var(--tinta-2);
+}
+
+td:first-child { color: var(--tinta); font-weight: 600; }
+th:last-child, td:last-child { padding-right: 14px; }
+
+td.nossa {
+  color: var(--tinta);
+  font-weight: 600;
+  background: var(--acento-luz);
+  border-left: 3px solid var(--acento-2);
+  padding-left: 14px;
+  position: relative;
+}
+
+td.nossa::before {
+  content: "✓";
+  display: inline-block;
+  margin-right: 7px;
+  color: var(--acento);
+  font-weight: 700;
+}
+
+tbody tr:last-child td.nossa { border-radius: 0 0 8px 8px; padding-bottom: 16px; }
+
+/* -------------------------------------------------------------- vitrine
+   Moldura para o comparativo: é o momento de maior prova do diferencial,
+   por isso é a única tabela da página que ganha cartão de verdade — borda
+   inteira em gradiente (mesma técnica de dois fundos do plano em destaque),
+   glow por baixo e um CTA de conversão logo após a última linha, enquanto o
+   argumento ainda está quente. Conteúdo continua estático — só a moldura e a
+   entrada em cena mudam. */
+.vitrine {
+  position: relative;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background:
+    linear-gradient(var(--superficie), var(--superficie)) padding-box,
+    var(--marca-clara) border-box;
+  box-shadow: 0 28px 56px -30px rgba(30, 132, 194, 0.5);
+  padding: 27px 27px 25px;
+  margin-top: 30px;
+}
+
+.vitrine .rolagem { margin-top: 0; }
+
+.vitrine-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--linha-2);
+}
+
+.vitrine-cta p {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 15px;
+  color: var(--tinta-2);
+}
+
+@media (max-width: 640px) {
+  .vitrine { padding: 22px 18px 20px; }
+  .vitrine-cta { flex-direction: column; align-items: flex-start; }
+}
+
+/* ------------------------------------------------------------------ grades */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(228px, 1fr));
+  gap: 1px;
+  background: var(--linha);
+  border: 1px solid var(--linha);
+  border-radius: 5px;
+  overflow: hidden;
+  margin-top: 30px;
+}
+
+.grade > div {
+  position: relative;
+  overflow: hidden;
+  background: var(--superficie);
+  padding: 24px 22px 26px;
+  transition: background 200ms ease;
+}
+
+/* A barra de acento desliza da esquerda no hover — dentro dos limites da
+   célula, porque a grade inteira é um grid de fios (1px de fundo entre
+   células) com overflow:hidden no container; um "levantar" com sombra aqui
+   quebraria a costura das bordas compartilhadas. */
+.grade > div::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--marca-clara);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.grade > div:hover { background: var(--acento-luz); }
+.grade > div:hover::before { transform: scaleX(1); }
+
+.grade p {
+  font-family: var(--titulo);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--suave);
+  margin: 0;
+  max-width: none;
+}
+
+.grade .ferramenta {
+  font-family: var(--dado);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--acento);
+  display: block;
+  margin-bottom: 9px;
+  transition: color 200ms ease;
+}
+
+.grade > div:hover .ferramenta { color: var(--tinta); }
+
+/* ------------------------------------------------------------------ passos */
+.passos { display: grid; gap: 14px; margin-top: 30px; counter-reset: p; }
+
+.passo {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 18px;
+  align-items: baseline;
+  border-top: 1px solid var(--linha-2);
+  padding-top: 18px;
+}
+
+.passo:first-child { border-top: none; padding-top: 0; }
+
+.passo::before {
+  counter-increment: p;
+  content: counter(p, decimal-leading-zero);
+  font-family: var(--dado);
+  font-size: 12px;
+  color: var(--acento);
+}
+
+.passo p {
+  font-family: var(--titulo);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--suave);
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ preço */
+.precos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-top: 30px;
+}
+
+.preco {
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  padding: 26px 24px;
+  background: var(--superficie);
+}
+
+/* O plano em destaque ganha moldura de verdade: borda em gradiente via
+   dois fundos empilhados (um sólido no padding-box, o gradiente no
+   border-box) — não um filtro nem uma imagem, só CSS. */
+.preco.destaque {
+  position: relative;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--superficie), var(--superficie)) padding-box,
+    var(--marca-clara) border-box;
+  box-shadow: 0 24px 48px -24px rgba(30, 132, 194, 0.45);
+}
+
+.preco-nota { margin-top: 16px; }
+
+.preco .parte {
+  font-family: var(--dado);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--acento);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.preco h3 { margin-bottom: 8px; }
+
+.preco p {
+  font-family: var(--titulo);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--suave);
+  margin: 0;
+  max-width: none;
+}
+
+/* ------------------------------------------------------------------ faq */
+.faq { margin-top: 30px; border-top: 1px solid var(--linha); }
+
+details {
+  border-bottom: 1px solid var(--linha-2);
+  padding: 16px 0;
+}
+
+summary {
+  font-family: var(--titulo);
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: baseline;
+}
+
+summary::-webkit-details-marker { display: none; }
+
+summary::after {
+  content: "+";
+  font-family: var(--dado);
+  font-size: 17px;
+  color: var(--acento);
+  flex: 0 0 auto;
+}
+
+details[open] summary::after { content: "–"; }
+
+details p {
+  font-size: 16px;
+  color: var(--tinta-2);
+  margin: 12px 0 2px;
+  max-width: 60ch;
+}
+
+/* ------------------------------------------------------------------ fecho */
+.fecho {
+  margin-top: 96px;
+  border-top: 1px solid var(--linha);
+  padding-top: 64px;
+  padding-bottom: 72px;
+}
+
+.fecho h2 { margin-bottom: 14px; }
+
+/* ------------------------------------------------------------- comunidade */
+.comunidade-caixa {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  margin-top: 30px;
+  padding: 30px 32px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background:
+    linear-gradient(var(--superficie), var(--superficie)) padding-box,
+    var(--marca-clara) border-box;
+  box-shadow: 0 24px 48px -30px rgba(79, 192, 219, 0.4);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+/* Um brilho parado atrás do texto — o mesmo vocabulário visual do resto da
+   página, só que aqui fixo (o convite não precisa de mais movimento do que
+   o próprio pulso do ícone já carrega). */
+.comunidade-caixa::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(79, 192, 219, 0.16), transparent 70%);
+  pointer-events: none;
+}
+
+.comunidade-caixa:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 28px 56px -28px rgba(79, 192, 219, 0.55);
+}
+
+.comunidade-icone {
+  position: relative;
+  flex: 0 0 auto;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--acento-luz);
+}
+
+.comunidade-icone svg { width: 26px; height: 26px; }
+
+/* O ponto que pulsa: sinaliza "tem gente lá agora", sem depender de texto. */
+.comunidade-pulso {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--feito);
+  border: 2px solid var(--superficie);
+}
+
+.js-anima .comunidade-pulso::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--feito);
+  animation: pulso 2.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+@keyframes pulso {
+  0%   { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+.comunidade-texto { position: relative; flex: 1 1 auto; display: flex; flex-direction: column; gap: 7px; }
+
+.comunidade-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--dado);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--feito);
+}
+
+.comunidade-ponto { width: 6px; height: 6px; border-radius: 50%; background: var(--feito); flex: 0 0 auto; }
+
+.comunidade-texto strong {
+  font-family: var(--titulo);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.comunidade-descricao {
+  font-family: var(--texto);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--suave);
+  max-width: 52ch;
+}
+
+.comunidade-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 10px 18px;
+  border-radius: 3px;
+  background: var(--marca-cta);
+  color: #FFFFFF;
+  font-family: var(--titulo);
+  font-size: 14px;
+  font-weight: 600;
+  width: fit-content;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.comunidade-botao span { transition: transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1); }
+.comunidade-caixa:hover .comunidade-botao { box-shadow: 0 10px 24px -10px var(--acento-2); }
+.comunidade-caixa:hover .comunidade-botao span { transform: translateX(4px); }
+
+@media (max-width: 560px) {
+  .comunidade-caixa { flex-direction: column; padding: 26px 24px; }
+}
+
+/* ------------------------------------------------------------------ rodapé
+   Caixa preta de propósito: fecha a página com um respiro visual distinto
+   do resto do fundo — só a marca, sem o nome escrito por extenso, porque a
+   essa altura quem chegou aqui já leu "ZielHub" dez vezes. */
+.rodape-caixa {
+  background: #000000;
+  padding-top: 56px;
+  padding-bottom: 44px;
+  margin-top: 40px;
+}
+
+.rodape-conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.rodape-marca { display: inline-flex; }
+
+.logomark--rodape { width: 52px; height: 52px; }
+
+.rodape-tagline {
+  font-family: var(--titulo);
+  font-size: 14.5px;
+  color: var(--tinta-2);
+  margin: 0;
+}
+
+.rodape-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 22px;
+  font-family: var(--dado);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+
+.rodape-links a { color: var(--suave); text-decoration: none; transition: color 160ms ease; }
+.rodape-links a:hover { color: var(--acento); }
+
+.rodape-legal {
+  font-family: var(--dado);
+  font-size: 11px;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  color: var(--suave);
+  max-width: 52ch;
+  margin: 8px 0 0;
+}
+
+  /* ------------------------------------------------------------- telas
+     As imagens são capturas do painel de verdade, não mockup. Ficam num
+     quadro discreto para não competir com o quadro da conversa, que continua
+     sendo a peça central da página. */
+  figure { margin: 0; }
+
+  .tela {
+    border: 1px solid var(--linha);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--superficie);
+    margin-top: 30px;
+  }
+
+  .tela img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .tela figcaption {
+    font-family: var(--titulo);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--suave);
+    padding: 13px 16px;
+    border-top: 1px solid var(--linha-2);
+  }
+
+  /* ------------------------------------------------------- carrossel
+     Rolagem com scroll-snap em vez de biblioteca: funciona no dedo, no
+     trackpad e no teclado, e continua sendo uma tira rolável se o JS não
+     rodar. Os botões e os pontos são um acréscimo, não a base. */
+  .carrossel { position: relative; margin-top: 30px; }
+
+  .trilho {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .trilho::-webkit-scrollbar { display: none; }
+
+  .trilho > .tela {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    margin-top: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .trilho { scroll-behavior: auto; }
+  }
+
+  .carrossel-controles {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 14px;
+  }
+
+  .setas { display: flex; gap: 8px; }
+
+  .seta-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--linha);
+    background: var(--superficie);
+    border-radius: 4px;
+    color: var(--tinta);
+    font-family: var(--dado);
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .seta-btn:hover:not(:disabled) { border-color: var(--acento); color: var(--acento); }
+  .seta-btn:disabled { opacity: 0.38; cursor: default; }
+  .seta-btn:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+  .pontos { display: flex; gap: 7px; }
+
+  .ponto {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--linha);
+    cursor: pointer;
+  }
+
+  .ponto[aria-current="true"] { background: var(--acento); }
+  .ponto:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+
+  .contador {
+    font-family: var(--dado);
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    color: var(--suave);
+    font-variant-numeric: tabular-nums;
+  }
+
+
+  /* ------------------------------------------------------------- vídeo
+     Sem incorporar o player: um iframe do YouTube carrega centenas de KB e
+     rastreadores antes de qualquer clique. A miniatura é servida daqui e o
+     clique leva ao YouTube. */
+  .video {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) 1fr;
+    gap: 24px;
+    align-items: center;
+    border: 1px solid var(--linha);
+    border-radius: 6px;
+    background: var(--superficie);
+    padding: 18px;
+    margin-top: 30px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .video:hover { border-color: var(--acento); }
+
+  .video-capa {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+
+  .video-capa img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .video-play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .video-play span {
+    width: 54px;
+    height: 38px;
+    border-radius: 8px;
+    background: rgba(20, 20, 20, 0.82);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .video-play span::after {
+    content: "";
+    border-style: solid;
+    border-width: 8px 0 8px 14px;
+    border-color: transparent transparent transparent #FFFFFF;
+    margin-left: 3px;
+  }
+
+  .video-info .canal {
+    font-family: var(--dado);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sinal);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .video-info h3 { margin-bottom: 6px; }
+
+  .video-info p {
+    font-family: var(--titulo);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--suave);
+    margin: 0;
+    max-width: none;
+  }
+
+  @media (max-width: 640px) {
+    .video { grid-template-columns: 1fr; }
+  }
+
+  /* ------------------------------------------------------- movimento
+     Três regras guiaram o que entra aqui:
+     1. nada se move sem motivo — a conversa se monta porque é o que o produto
+        faz; o resto só aparece, discreto;
+     2. nada muda de tamanho. Reveal por opacidade e deslocamento, nunca por
+        display, senão a página empurra o conteúdo de baixo e o Core Web Vitals
+        cobra a conta em CLS;
+     3. o estado escondido é ligado pelo JS (.js-anima no <html>). Sem script,
+        a página nasce visível — animação não pode ser requisito para ler. */
+  .js-anima [data-anima] {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  .js-anima [data-anima].visivel {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 620ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 620ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  /* O título de cada seção pesa mais que o rótulo acima dele: percorre mais
+     distância e chega um instante depois — o olho lê o rótulo primeiro, o
+     título confirma. */
+  .js-anima h2[data-anima] {
+    transform: translateY(24px);
+    transition-delay: 90ms;
+    transition-duration: 680ms;
+  }
+
+  /* O H1 é a única animação que roda com a página já carregada (o
+     rAF de "primeira tela" marca .visivel de cara) — por isso fica curta:
+     é o LCP, não pode parecer que a página demorou para aparecer. */
+  .js-anima h1[data-anima] {
+    transform: translateY(10px);
+    transition-duration: 460ms;
+  }
+
+  /* -------- coreografia dos grupos --------
+     Cada card, passo, plano, pergunta ou item da lista entra por conta
+     própria em vez do grupo inteiro aparecer de uma vez. O gatilho continua
+     sendo o observer existente — só o container precisa cruzar a tela; o
+     atraso escalonado por filho é só CSS, via nth-child. */
+  .js-anima .grade > div,
+  .js-anima .passos .passo,
+  .js-anima .precos .preco,
+  .js-anima .faq details,
+  .js-anima .rolagem tbody tr,
+  .js-anima .precos .inclui li {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 520ms cubic-bezier(0.22, 0.61, 0.36, 1), transform 520ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .js-anima .grade.visivel > div,
+  .js-anima .passos.visivel .passo,
+  .js-anima .precos.visivel .preco,
+  .js-anima .faq.visivel details,
+  .js-anima .vitrine.visivel tbody tr,
+  .js-anima .precos.visivel .inclui li {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* A coluna "Agente ZielHub" começa sem o realce e acende depois que as
+     linhas já apareceram — o diferencial chega por último, de propósito. */
+  .js-anima .vitrine td.nossa {
+    background: transparent;
+    border-left-color: transparent;
+    transition: background 480ms ease, border-left-color 480ms ease;
+    transition-delay: 520ms;
+  }
+
+  .js-anima .vitrine.visivel td.nossa {
+    background: var(--acento-luz);
+    border-left-color: var(--acento-2);
+  }
+
+  .js-anima .vitrine td.nossa::before {
+    opacity: 0;
+    transition: opacity 400ms ease;
+    transition-delay: 620ms;
+  }
+
+  .js-anima .vitrine.visivel td.nossa::before { opacity: 1; }
+
+  .js-anima .grade > div:nth-child(1) { transition-delay: 0ms; }
+  .js-anima .grade > div:nth-child(2) { transition-delay: 70ms; }
+  .js-anima .grade > div:nth-child(3) { transition-delay: 140ms; }
+  .js-anima .grade > div:nth-child(4) { transition-delay: 210ms; }
+  .js-anima .grade > div:nth-child(5) { transition-delay: 280ms; }
+  .js-anima .grade > div:nth-child(6) { transition-delay: 350ms; }
+  .js-anima .grade > div:nth-child(7) { transition-delay: 420ms; }
+  .js-anima .grade > div:nth-child(8) { transition-delay: 490ms; }
+
+  .js-anima .passos .passo:nth-child(1) { transition-delay: 0ms; }
+  .js-anima .passos .passo:nth-child(2) { transition-delay: 100ms; }
+  .js-anima .passos .passo:nth-child(3) { transition-delay: 200ms; }
+  .js-anima .passos .passo:nth-child(4) { transition-delay: 300ms; }
+
+  .js-anima .precos .preco:nth-child(1) { transition-delay: 0ms; }
+  .js-anima .precos .preco:nth-child(2) { transition-delay: 120ms; }
+
+  .js-anima .faq details:nth-child(1) { transition-delay: 0ms; }
+  .js-anima .faq details:nth-child(2) { transition-delay: 70ms; }
+  .js-anima .faq details:nth-child(3) { transition-delay: 140ms; }
+  .js-anima .faq details:nth-child(4) { transition-delay: 210ms; }
+  .js-anima .faq details:nth-child(5) { transition-delay: 280ms; }
+  .js-anima .faq details:nth-child(6) { transition-delay: 350ms; }
+
+  .js-anima .rolagem tbody tr:nth-child(1) { transition-delay: 0ms; }
+  .js-anima .rolagem tbody tr:nth-child(2) { transition-delay: 55ms; }
+  .js-anima .rolagem tbody tr:nth-child(3) { transition-delay: 110ms; }
+  .js-anima .rolagem tbody tr:nth-child(4) { transition-delay: 165ms; }
+  .js-anima .rolagem tbody tr:nth-child(5) { transition-delay: 220ms; }
+  .js-anima .rolagem tbody tr:nth-child(6) { transition-delay: 275ms; }
+
+  .js-anima .precos .inclui li:nth-child(1) { transition-delay: 160ms; }
+  .js-anima .precos .inclui li:nth-child(2) { transition-delay: 210ms; }
+  .js-anima .precos .inclui li:nth-child(3) { transition-delay: 260ms; }
+  .js-anima .precos .inclui li:nth-child(4) { transition-delay: 310ms; }
+
+  /* A conversa se monta: a fala entra deslizando do lado de quem falou, e o
+     efeito no Kommo chega logo depois — que é a ordem real dos acontecimentos. */
+  .js-anima .conversa .fala {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+
+  .js-anima .conversa .fala.ia {
+    transform: translateX(10px);
+  }
+
+  .js-anima .conversa .fala.entrou {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 420ms ease-out,
+      transform 420ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .js-anima .conversa .efeitos li {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  .js-anima .conversa .efeitos li.entrou {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 300ms ease-out,
+      transform 300ms cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+
+  /* Enquanto a conversa não terminou de se montar, um pulso no rótulo da
+     coluna da direita diz que ainda vem coisa. */
+  .js-anima .quadro-topo b { transition: opacity 400ms ease; }
+  .js-anima .quadro.montando .quadro-topo b { animation: respira 1.4s ease-in-out infinite; }
+
+  @keyframes respira {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.45; }
+  }
+
+  /* -------- micro-interações -------- */
+  .botao {
+    transition:
+      transform 140ms ease,
+      filter 140ms ease,
+      border-color 140ms ease,
+      box-shadow 140ms ease;
+  }
+
+  .botao:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px -8px var(--acento);
+  }
+
+  .botao:active { transform: translateY(0); }
+
+  /* !important nos três transforms de hover abaixo: .preco, .video e
+     .comunidade-caixa carregam [data-anima] (direto ou por um ancestral que
+     escalona a revelação), cuja regra de "revelado" tem mais especificidade
+     que um :hover simples e travaria o levantar em transform:none assim que
+     o card entrasse na tela — antes mesmo do visitante chegar a passar o
+     mouse. */
+  .preco { transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease; }
+  .preco:hover { border-color: var(--acento); transform: translateY(-3px) !important; box-shadow: 0 20px 40px -24px rgba(79, 192, 219, 0.35); }
+  .preco.destaque:hover { border-color: transparent; transform: translateY(-3px) !important; box-shadow: 0 28px 56px -24px rgba(30, 132, 194, 0.55); }
+
+  .video { transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease; }
+  .video:hover { transform: translateY(-3px) !important; box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.5); }
+
+  .tela { transition: border-color 220ms ease, box-shadow 220ms ease; }
+  @media (hover: hover) {
+    .tela:hover { border-color: var(--acento-2); box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.5); }
+    .tela:hover img { transform: scale(1.015); }
+  }
+
+  .passo { transition: padding-left 220ms ease; }
+  .passo::before { transition: color 220ms ease, text-shadow 220ms ease; }
+  .passo:hover { padding-left: 4px; }
+  .passo:hover::before { color: var(--tinta); text-shadow: 0 0 18px rgba(79, 192, 219, 0.6); }
+  .passo:hover h3 { color: var(--acento); }
+  .passo h3 { transition: color 220ms ease; }
+
+  details { transition: background 200ms ease; }
+  details:hover { background: var(--acento-luz); }
+  summary { transition: color 200ms ease; }
+  details:hover summary { color: var(--acento); }
+
+  .video-capa img { transition: transform 500ms cubic-bezier(0.22, 0.61, 0.36, 1); }
+  .video:hover .video-capa img { transform: scale(1.04); }
+
+  .tela img { transition: opacity 300ms ease, transform 320ms cubic-bezier(0.22, 0.61, 0.36, 1); }
+
+  .topo nav a { position: relative; transition: color 160ms ease; }
+
+  .topo nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 1px;
+    background: var(--acento);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms ease;
+  }
+
+  .topo nav a:hover::after { transform: scaleX(1); }
+
+  details summary::after { transition: transform 180ms ease; }
+
+  /* -------- quem pediu menos movimento recebe nenhum --------
+     Não é um detalhe de acessibilidade opcional: para quem tem sensibilidade
+     vestibular, deslizamento em cascata causa enjoo de verdade. */
+  @media (prefers-reduced-motion: reduce) {
+    .js-anima [data-anima],
+    .js-anima .conversa .fala,
+    .js-anima .conversa .efeitos li,
+    .js-anima .grade > div,
+    .js-anima .passos .passo,
+    .js-anima .precos .preco,
+    .js-anima .faq details,
+    .js-anima .rolagem tbody tr,
+    .js-anima .precos .inclui li {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    .js-anima .vitrine td.nossa {
+      background: var(--acento-luz) !important;
+      border-left-color: var(--acento-2) !important;
+      transition: none !important;
+    }
+    .js-anima .vitrine td.nossa::before { opacity: 1 !important; transition: none !important; }
+    .js-anima .comunidade-pulso::before { animation: none !important; display: none; }
+    .js-anima .quadro.montando .quadro-topo b { animation: none; }
+    .botao:hover, .preco:hover, .video:hover, .comunidade-caixa:hover { transform: none !important; }
+    .video:hover .video-capa img, .tela:hover img { transform: none; }
+    * { scroll-behavior: auto !important; }
+  }
+
+  .valor {
+    font-family: var(--titulo);
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    display: block;
+    margin: 4px 0 2px;
+  }
+
+  .valor .moeda { font-size: 19px; font-weight: 600; margin-right: 3px; }
+  .valor .periodo { font-size: 14px; font-weight: 400; color: var(--suave); letter-spacing: 0; }
+
+  .valor-intro {
+    display: block;
+    font-family: var(--serifa);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 16px;
+    color: var(--tinta-2);
+    margin: 2px 0 0;
+  }
+
+  .inclui {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .inclui li {
+    font-family: var(--titulo);
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--tinta-2);
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .inclui li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 7px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--feito);
+  }
+
+  .aviso-marca {
+    font-family: var(--titulo);
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--suave);
+    border-left: 2px solid var(--linha);
+    padding: 2px 0 2px 14px;
+    margin: 18px 0 0;
+    max-width: 58ch;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Marca "Z" do manual de marca: duas fitas — clara (#4fc0db → #1e84c2) e
+     escura (#1e84c2 → #191e3a) — reconstruída em SVG porque não havia esse
+     asset no repositório. Um símbolo só, reaproveitado no topo e no rodapé. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="zh-grad-clara" x1="6%" y1="0%" x2="82%" y2="70%">
+      <stop offset="0%" stop-color="#4fc0db"/>
+      <stop offset="100%" stop-color="#1e84c2"/>
+    </linearGradient>
+    <linearGradient id="zh-grad-escura" x1="6%" y1="0%" x2="82%" y2="70%">
+      <stop offset="0%" stop-color="#1e84c2"/>
+      <stop offset="100%" stop-color="#191e3a"/>
+    </linearGradient>
+    <symbol id="zh-logo" viewBox="0 0 100 100">
+      <path d="M14,20 L72,20 L20,72" fill="none" stroke="url(#zh-grad-clara)" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M86,34 L34,86 L86,86" fill="none" stroke="url(#zh-grad-escura)" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="topo faixa">
+  <div class="medida">
+    <a class="marca" href="/" aria-label="ZielHub — página inicial">
+      <svg class="logomark logomark--topo" aria-hidden="true" focusable="false"><use href="#zh-logo"></use></svg>
+    </a>
+    <div class="topo-direita">
+      <nav>
+        <a href="#o-que-faz">O que faz</a>
+        <a href="#painel">Painel</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#agencias">Agências</a>
+        <a href="#planos">Preço</a>
+        <a href="#perguntas">Dúvidas</a>
+      </nav>
+      <span class="topo-divisor" aria-hidden="true"></span>
+      <a class="entrar-botao" href="/login">
+        <svg class="icone-usuario" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8.2" r="3.4" stroke="currentColor" stroke-width="1.7"/><path d="M5 19.4c1.2-3.5 4-5.3 7-5.3s5.8 1.8 7 5.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        Entrar
+      </a>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- ==================================================================== hero -->
+<div class="hero faixa">
+  <div class="medida">
+    <span class="rotulo" data-anima>Para quem já usa Kommo CRM</span>
+    <h1 data-anima>Um agente de IA que atende no WhatsApp<br><span class="grad">e move o card sozinho</span></h1>
+    <p class="abertura">O Salesbot segue o roteiro que você desenhou e trava quando o lead sai dele. A ZielHub põe um agente que lê a conversa inteira, responde como gente e escreve de volta no seu Kommo — ficha, etapa do funil, tag, tarefa.</p>
+
+    <div class="acoes-cta" data-anima>
+      <a class="botao" href="/cadastro">Criar minha conta</a>
+      <a class="botao vazado" href="#o-que-faz">Ver o que ele faz</a>
+    </div>
+    <p class="ressalva">Catorze dias para testar · Sem cartão · Sem trocar de CRM nem de número</p>
+
+    <!-- ============================================================ quadro -->
+    <div class="quadro">
+      <p class="quadro-topo">
+        <span>O que o lead vê no WhatsApp</span>
+        <b>O que o Kommo recebe</b>
+      </p>
+
+      <div class="conversa">
+
+        <p class="fala">
+          <span class="quem">Marina · 09:12</span>
+          Oi! Vi o anúncio de vocês no Instagram. Vocês fazem harmonização facial?
+        </p>
+        <ul class="efeitos">
+          <li>campo preenchido<b>Origem do lead — Instagram</b></li>
+        </ul>
+
+        <p class="fala ia">
+          <span class="quem">agente · 09:12</span>
+          Oi, Marina! Fazemos sim. Você já fez algum procedimento antes ou seria a primeira vez?
+        </p>
+        <span class="vazio"></span>
+
+        <p class="fala">
+          <span class="quem">Marina · 09:14</span>
+          Primeira vez. Queria saber o valor e se dá pra parcelar.
+        </p>
+        <ul class="efeitos">
+          <li>ficha atualizada<b>Interesse — harmonização facial</b></li>
+        </ul>
+
+        <p class="fala ia">
+          <span class="quem">agente · 09:14</span>
+          O protocolo é fechado depois da avaliação, porque muda bastante de rosto pra rosto. Te mando a tabela com as faixas e as condições de parcelamento:
+        </p>
+        <ul class="efeitos">
+          <li>enviou do catálogo<b>Tabela de valores 2026</b></li>
+        </ul>
+
+        <p class="fala">
+          <span class="quem">Marina · 09:21</span>
+          Perfeito. Consigo terça de manhã?
+        </p>
+        <ul class="efeitos">
+          <li>card movido<b>Novo lead → Agendamento</b></li>
+          <li>tarefa criada<b>Confirmar terça, 10h</b></li>
+        </ul>
+
+        <p class="fala ia">
+          <span class="quem">agente · 09:21</span>
+          Terça às 10h está livre. Posso reservar no seu nome?
+        </p>
+        <span class="vazio"></span>
+
+        <p class="fala">
+          <span class="quem">Marina · 09:23</span>
+          Na verdade prefiro tirar uma dúvida com alguém antes.
+        </p>
+        <ul class="efeitos humano">
+          <li>passou para humano<b>Camila · IA pausada</b></li>
+        </ul>
+
+      </div>
+
+      <p class="quadro-nota">Nenhum desses passos foi desenhado num fluxograma. O agente decidiu cada um lendo a conversa — inclusive o último, que é o mais importante: reconhecer a hora de sair de cena.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================ problema -->
+<section class="problema faixa" id="problema">
+  <div class="medida larga">
+    <span class="rotulo" data-anima>O problema</span>
+    <h2 data-anima>Por que o Salesbot trava<br><span class="grad">quando o lead sai do script</span></h2>
+
+    <p class="trava" data-anima>Você desenha o fluxo: pergunta, botão, condição, próxima pergunta. Funciona enquanto o lead responde o que está previsto. Aí ele escreve “na verdade eu queria outra coisa” — e o roteiro não tem essa saída.</p>
+
+    <div class="prosa-grade" data-anima>
+      <p>O que acontece depois é sempre igual. A conversa fica parada esperando alguém do time notar. O card não sai da primeira etapa. A ficha do lead continua vazia, então quem for atender daqui a duas horas não faz ideia do que já foi conversado — e pergunta tudo de novo.</p>
+
+      <p>Não é defeito do Salesbot: é o limite de qualquer automação por roteiro. Cada caminho novo custa mais um ramo no desenho, e ninguém consegue prever todos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================== comparativo -->
+<section class="faixa" id="diferencial">
+  <div class="medida larga">
+    <span class="rotulo" data-anima>O diferencial</span>
+    <h2 data-anima>Salesbot responde.<br><span class="grad">Agente ZielHub decide.</span></h2>
+    <p data-anima>Seis situações que acontecem todo dia na sua conversa. Em cada uma, a pergunta é sempre a mesma: alguém seguiu um roteiro, ou alguém entendeu o que estava acontecendo?</p>
+
+    <div class="vitrine" data-anima>
+      <div class="rolagem">
+        <table>
+          <thead>
+            <tr>
+              <th>Situação</th>
+              <th>Salesbot</th>
+              <th class="coluna-nossa">Agente ZielHub</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Lead pergunta algo fora do fluxo</td>
+              <td>Repete a última opção ou para</td>
+              <td class="nossa">Responde com base no que você ensinou sobre o negócio</td>
+            </tr>
+            <tr>
+              <td>Ficha do lead no CRM</td>
+              <td>Só o que o formulário capturou</td>
+              <td class="nossa">Preenche campo a campo conforme a conversa revela</td>
+            </tr>
+            <tr>
+              <td>Etapa do funil</td>
+              <td>Move se a condição exata bater</td>
+              <td class="nossa">Move quando entende que o lead avançou</td>
+            </tr>
+            <tr>
+              <td>Alguém do time responde pelo celular</td>
+              <td>Continua mandando mensagem por cima</td>
+              <td class="nossa">Cala na hora e devolve a conversa para a pessoa</td>
+            </tr>
+            <tr>
+              <td>Lead some no meio</td>
+              <td>Fica esperando</td>
+              <td class="nossa">Cadência de retomada em minutos, horas ou dias</td>
+            </tr>
+            <tr>
+              <td>Manutenção</td>
+              <td>Um ramo novo no fluxograma por exceção</td>
+              <td class="nossa">Um parágrafo a mais nas instruções</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="vitrine-cta">
+        <p>Isto não é uma versão melhor do Salesbot. É a diferença entre executar um roteiro e entender uma conversa.</p>
+        <a class="botao" href="/cadastro">Quero um agente que decide →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ o que faz -->
+<section class="faixa" id="o-que-faz">
+  <div class="medida larga">
+    <span class="rotulo" data-anima>Dentro do seu Kommo</span>
+    <h2 data-anima>O que o agente faz<br><span class="grad">além de conversar</span></h2>
+    <p>Ele não devolve texto para alguém copiar depois. Ele age no CRM enquanto a conversa acontece, com as mesmas permissões que você daria a um atendente.</p>
+
+    <div class="grade" data-anima>
+      <div>
+        <span class="ferramenta">preencher campo</span>
+        <p>Escreve nos campos personalizados da ficha — inclusive lista, data e número, cada um no formato que o Kommo espera.</p>
+      </div>
+      <div>
+        <span class="ferramenta">mover card</span>
+        <p>Avança o lead de etapa no funil, respeitando as etapas que você liberou para a IA.</p>
+      </div>
+      <div>
+        <span class="ferramenta">enviar produto</span>
+        <p>Manda imagem, vídeo ou arquivo do catálogo que você montou — tabela de preço, portfólio, contrato.</p>
+      </div>
+      <div>
+        <span class="ferramenta">criar tarefa</span>
+        <p>Abre tarefa para a pessoa certa, com prazo em minutos, horas ou dias.</p>
+      </div>
+      <div>
+        <span class="ferramenta">criar nota</span>
+        <p>Registra na linha do tempo do card o que precisa ficar escrito para o time.</p>
+      </div>
+      <div>
+        <span class="ferramenta">marcar e desmarcar</span>
+        <p>Põe e tira tags conforme o lead se qualifica ou se desqualifica.</p>
+      </div>
+      <div>
+        <span class="ferramenta">passar para humano</span>
+        <p>Reconhece o pedido de falar com gente, avisa o time e sai da conversa.</p>
+      </div>
+      <div>
+        <span class="ferramenta">resumir</span>
+        <p>Fecha a conversa com intenção, objeções, próximos passos e sentimento — pronto para quem pegar depois.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================ painel -->
+<section class="faixa" id="painel">
+  <div class="medida larga">
+    <span class="rotulo" data-anima>Por dentro do painel</span>
+    <h2 data-anima>Onde sua equipe<br><span class="grad">acompanha tudo</span></h2>
+    <p>Cada conversa fica visível, com o que a IA fez em cada uma. Dá para entrar, pausar, responder pelo painel e devolver o atendimento para o agente quando quiser.</p>
+
+    <div class="carrossel" data-anima>
+      <div class="trilho" id="trilho" tabindex="0" role="group" aria-label="Telas do painel — role para o lado para ver todas">
+
+        <figure class="tela">
+          <img src="img/painel-conversa.png" width="2880" height="1800" decoding="async"
+               alt="Tela de conversas da ZielHub: lista de leads à esquerda com etiquetas de IA, humano e etapa do funil; no centro a conversa do WhatsApp; à direita a ficha do lead com nome, telefone, etapa, funil e resumo da conversa.">
+          <figcaption>A conversa, a ficha do lead e a etapa do funil na mesma tela. Os botões “Pausar IA” e “Assumir” ficam sempre à mão.</figcaption>
+        </figure>
+
+        <figure class="tela">
+          <img src="img/painel-conversas.png" width="2880" height="1800" loading="lazy" decoding="async"
+               alt="Lista de conversas com filtros por IA ativa, com humano, handoff, sem resposta e encerrada, mostrando etapa do funil e mensagens não lidas.">
+          <figcaption>Filtros por estado do atendimento e etapa do funil. O contador de não lidas mostra o que está esperando resposta.</figcaption>
+        </figure>
+
+        <figure class="tela">
+          <img src="img/painel-agente.png" width="2880" height="1800" loading="lazy" decoding="async"
+               alt="Tela do Agente IA: campo de prompt do sistema com as instruções escritas em português, abas de comportamento, ferramentas e playground, e histórico de versões.">
+          <figcaption>As instruções do agente, em português, com histórico de versões — dá para voltar atrás quando um ajuste piora o atendimento.</figcaption>
+        </figure>
+
+        <figure class="tela">
+          <img src="img/painel-automacoes.png" width="2880" height="1800" loading="lazy" decoding="async"
+               alt="Tela de automações da ZielHub, onde a regra é montada em três passos: gatilho, condições e ações.">
+          <figcaption>Automações em três passos — gatilho, condições e ações — em vez de fluxograma com um ramo por exceção.</figcaption>
+        </figure>
+
+        <figure class="tela">
+          <img src="img/painel-dashboard.png" width="2880" height="1800" loading="lazy" decoding="async"
+               alt="Dashboard da ZielHub com os números do período: conversas, mensagens, respostas da IA, handoffs, novos leads e custo de IA.">
+          <figcaption>Os números do período, incluindo o custo de IA — para o gasto aparecer antes da fatura, não depois.</figcaption>
+        </figure>
+
+      </div>
+
+      <div class="carrossel-controles">
+        <div class="pontos" id="pontos" role="tablist" aria-label="Ir para uma tela"></div>
+        <div class="setas">
+          <span class="contador" id="contador" aria-live="polite">1 / 5</span>
+          <button class="seta-btn" id="anterior" type="button" aria-label="Tela anterior">&#8592;</button>
+          <button class="seta-btn" id="proxima" type="button" aria-label="Próxima tela">&#8594;</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================ como funciona -->
+<section class="faixa" id="como-funciona">
+  <div class="medida">
+    <span class="rotulo" data-anima>Como funciona</span>
+    <h2 data-anima>Três passos separam seu Kommo<br><span class="grad">de um agente respondendo sozinho</span></h2>
+
+    <div class="passos" data-anima>
+      <div class="passo">
+        <div>
+          <h3>Conecte o Kommo</h3>
+          <p>A ZielHub lê seus funis, etapas, campos personalizados e tags. Nada é recriado: o agente usa a estrutura que a sua operação já tem.</p>
+        </div>
+      </div>
+      <div class="passo">
+        <div>
+          <h3>Conecte o número</h3>
+          <p>Por QR code na uazapi, que é sua, ou pela API oficial da Meta em coexistência. Vários números na mesma conta, cada um com seu atendimento.</p>
+        </div>
+      </div>
+      <div class="passo">
+        <div>
+          <h3>Escreva as instruções</h3>
+          <p>Em português, como você explicaria para um atendente novo: o que vende, como fala, o que nunca prometer, quando chamar alguém.</p>
+        </div>
+      </div>
+      <div class="passo">
+        <div>
+          <h3>Acompanhe pelo painel</h3>
+          <p>Toda conversa fica visível, com o que a IA fez em cada uma. Você entra, pausa, responde e devolve quando quiser.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================= vídeo -->
+<section class="faixa" id="video">
+  <div class="medida">
+    <span class="rotulo" data-anima>No canal</span>
+    <h2 data-anima>Prefere ver<br><span class="grad">antes de testar?</span></h2>
+    <p>O canal da ZielHub mostra o Kommo na prática — configuração do CRM, funil e o agente atendendo.</p>
+
+    <a class="video" data-anima href="https://www.youtube.com/watch?v=IW4RLH8T3fU" target="_blank" rel="noopener">
+      <div class="video-capa">
+        <img src="img/yt-IW4RLH8T3fU.jpg" width="900" height="675" loading="lazy" decoding="async"
+             alt="Miniatura do vídeo “Kommo na prática: configure seu CRM do zero e comece a vender hoje”, do canal ZielHub.">
+        <span class="video-play" aria-hidden="true"><span></span></span>
+      </div>
+      <div class="video-info">
+        <span class="canal">YouTube · @zielhub-official</span>
+        <h3>Kommo na prática: configure seu CRM do zero</h3>
+        <p>Do funil vazio à primeira venda, sem enrolação. Assistir no YouTube →</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ================================================================ agências -->
+<section class="faixa" id="agencias">
+  <div class="medida larga">
+    <span class="rotulo" data-anima>Para agências e parceiros Kommo</span>
+    <h2 data-anima>Descubra o que quebrou<br><span class="grad">sem entrar em nenhuma conta</span></h2>
+
+    <p>Multiplicar clientes multiplica o que pode dar errado longe da sua vista: um WhatsApp que caiu de madrugada, um Kommo que ninguém nunca conectou, um agente que alguém desligou sem avisar. Hoje, para saber disso, é entrar cliente por cliente. Aqui é uma tela: todas as contas da agência, o status de cada uma, sem abrir nenhuma.</p>
+
+    <figure class="tela" data-anima>
+      <img src="img/painel-contas.png" width="1800" height="1125" loading="lazy" decoding="async"
+           alt="Tela de contas do ZielHub com seis clientes de uma agência numa lista só: status do Kommo, do WhatsApp e do agente de IA, e quantas conversas cada um teve hoje.">
+      <figcaption>Estúdio Fortaleza Fitness com o WhatsApp desconectado, Studio Arquitetura Cubo esperando alguém escanear o QR de novo — visível na lista, antes de abrir qualquer uma das duas.</figcaption>
+    </figure>
+
+    <p class="aviso-marca">Isto não é o Portal de Parceiro da própria Kommo, que trata de comissão e cadastro de cliente novo — é o painel de quem atende essas contas no dia a dia.</p>
+
+    <div class="prosa-grade" data-anima>
+      <p>Por baixo, cada cliente continua sendo uma conta separada — o Kommo dele, o número dele, o agente dele, e nenhuma conversa atravessa de uma conta para outra. Você troca de cliente no painel como troca de aba.</p>
+
+      <p>Quando uma conta fica boa, a configuração dela vira molde: agente, diretrizes, campos, funis, automações e cadências são replicados para as outras. O que levava uma tarde de configuração manual por cliente passa a levar minutos — e é aí que a operação de agência começa a escalar sem contratar mais gente.</p>
+    </div>
+
+    <div class="grade" data-anima>
+      <div>
+        <span class="ferramenta">visão de status</span>
+        <p>Kommo, WhatsApp e agente de cada cliente numa lista só — sem entrar em nenhuma conta.</p>
+      </div>
+      <div>
+        <span class="ferramenta">multiconta</span>
+        <p>Contas isoladas, com equipe e permissões próprias por cliente.</p>
+      </div>
+      <div>
+        <span class="ferramenta">replicação</span>
+        <p>Monte uma conta bem feita e reproduza a configuração inteira nas demais.</p>
+      </div>
+      <div>
+        <span class="ferramenta">vários números</span>
+        <p>Mais de um WhatsApp por cliente, cada um com seu próprio atendimento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================== preço -->
+<section class="faixa" id="planos">
+  <div class="medida larga">
+    <span class="rotulo" data-anima>Cobrança</span>
+    <h2 data-anima>Você paga pelo que a<br><span class="grad">operação usa</span></h2>
+    <p>Um valor por número conectado, com mil conversas inclusas. Passou disso, dez centavos por conversa. As duas contas ficam visíveis no painel antes de a fatura fechar.</p>
+
+    <div class="precos" data-anima>
+      <div class="preco destaque">
+        <span class="parte">por número de WhatsApp</span>
+        <span class="valor-intro">por apenas</span>
+        <span class="valor"><span class="moeda">R$</span><span class="preco-num" data-alvo="197">197</span><span class="periodo"> /mês</span></span>
+        <p>O agente atendendo naquele número, com painel, automações e integração com o Kommo. Conte quantos números vai conectar — o resto é ilimitado.</p>
+        <ul class="inclui">
+          <li><strong>1.000 conversas com IA por mês</strong> inclusas</li>
+          <li>Contas de cliente ilimitadas no mesmo painel</li>
+          <li>Automações, follow-ups e catálogo de produtos</li>
+          <li>Replicação de configuração entre contas</li>
+        </ul>
+      </div>
+      <div class="preco">
+        <span class="parte">conversa adicional</span>
+        <span class="valor"><span class="moeda">R$</span><span class="preco-num" data-alvo="0.10" data-decimais="2">0,10</span><span class="periodo"> por conversa</span></span>
+        <p>Só depois de passar das mil. Uma conversa é um lead atendido no mês, não uma mensagem — quem volta a escrever na mesma conversa não conta de novo.</p>
+        <ul class="inclui">
+          <li>Consumo visível no painel antes de a fatura fechar</li>
+          <li>Sem contrato de fidelidade</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="preco preco-nota">
+      <span class="parte">o que não cobramos</span>
+      <h3>O provedor de WhatsApp é seu</h3>
+      <p>A conexão do número roda na uazapi, contratada direto por você — a ZielHub não revende e não marca preço em cima. E se sua operação já tem a API oficial da Meta, ela funciona junto, em coexistência: o mesmo número atende pelo oficial e pelo agente.</p>
+    </div>
+
+    <p class="ressalva">Catorze dias para testar, sem cartão. Agências com mais de cinco números: fale com a gente.</p>
+  </section>
+
+<!-- =============================================================== comunidade -->
+<section class="faixa" id="comunidade">
+  <div class="medida">
+    <span class="rotulo" data-anima>Comunidade</span>
+    <h2 data-anima>Entre no nosso grupo exclusivo<br><span class="grad">para membros da KommoHub</span></h2>
+
+    <a class="comunidade-caixa" data-anima href="https://chat.whatsapp.com/GXGE6rYgojl85RM0e65grb" target="_blank" rel="noopener">
+      <span class="comunidade-icone" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1L6.6 10.8z" fill="url(#zh-grad-clara)"/></svg>
+        <span class="comunidade-pulso" aria-hidden="true"></span>
+      </span>
+      <span class="comunidade-texto">
+        <span class="comunidade-status"><span class="comunidade-ponto" aria-hidden="true"></span>Comunidade ativa</span>
+        <strong>Grupo no WhatsApp da ZielHub</strong>
+        <span class="comunidade-descricao">Fale direto com quem constrói o produto, veja o que vem por aí antes de todo mundo e troque ideia com outras agências que já usam a ZielHub no dia a dia.</span>
+        <span class="comunidade-botao">Entrar no grupo <span aria-hidden="true">→</span></span>
+      </span>
+    </a>
+  </div>
+</section>
+
+<!-- =================================================================== faq -->
+<section class="faixa" id="perguntas">
+  <div class="medida">
+    <span class="rotulo" data-anima>Perguntas frequentes</span>
+    <h2 data-anima>O que perguntam<br><span class="grad">antes de testar</span></h2>
+
+    <div class="faq" data-anima>
+      <details>
+        <summary>Preciso trocar de CRM?</summary>
+        <p>Não. A ZielHub trabalha dentro do Kommo: lê os funis, etapas, campos e tags da sua conta e escreve de volta neles. Seu CRM continua sendo o Kommo, com os mesmos cards e os mesmos relatórios.</p>
+      </details>
+      <details>
+        <summary>Preciso da API oficial do WhatsApp?</summary>
+        <p>Não é obrigatório. A conexão roda na uazapi, que você contrata direto — por QR code, como no WhatsApp Web. E se a sua operação já tem a API oficial da Meta, dá para usar em coexistência: o número segue no oficial e o agente atende junto, sem trocar de número nem perder o histórico.</p>
+      </details>
+      <details>
+        <summary>E se a IA falar besteira com um cliente?</summary>
+        <p>Ela para quando um humano assume. Se alguém responder pelo painel ou pelo próprio celular, a conversa passa para a pessoa e a IA silencia até ser devolvida. Também há horário de atendimento, etapas em que ela não age e palavras que a fazem sair na hora.</p>
+      </details>
+      <details>
+        <summary>Quanto tempo leva para colocar no ar?</summary>
+        <p>A conexão do Kommo e do número é de minutos. O que leva tempo é escrever boas instruções — e isso costuma render uma ou duas rodadas de ajuste na primeira semana, lendo as conversas reais.</p>
+      </details>
+      <details>
+        <summary>Funciona para agência com vários clientes?</summary>
+        <p>Sim, e é o caso para o qual o produto foi desenhado. Cada cliente é uma conta separada, com o Kommo, o WhatsApp e o agente próprios — e uma tela mostra o status de todas ao mesmo tempo, sem precisar entrar em nenhuma. A configuração de uma conta bem montada pode ser replicada para as outras.</p>
+      </details>
+      <details>
+        <summary>Quanto custa?</summary>
+        <p>R$ 197 por mês por número de WhatsApp conectado, com 1.000 conversas de IA inclusas, e R$ 0,10 por conversa adicional. Contas de cliente são ilimitadas no mesmo painel — o que se cobra é o número conectado. O provedor de WhatsApp fica por sua conta: você contrata a uazapi direto, ou usa a API oficial da Meta que já tem, em coexistência. São 14 dias para testar sem cartão.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================= fecho -->
+<div class="fecho faixa" id="comecar">
+  <div class="medida">
+    <h2 data-anima>Comece pela conversa que está<br><span class="grad">parada agora</span></h2>
+    <p>Abra seu Kommo e olhe a primeira etapa do funil. Os cards que estão lá há mais de dois dias são a conta que este produto paga.</p>
+    <div class="acoes-cta" data-anima>
+      <a class="botao" href="/cadastro">Criar minha conta</a>
+    </div>
+    <p class="ressalva">Você entra no painel na hora. Conectar o Kommo e o número leva alguns minutos.</p>
+  </div>
+</div>
+
+</main>
+
+<footer class="rodape-caixa">
+  <div class="faixa">
+    <div class="medida rodape-conteudo">
+      <a class="rodape-marca" href="/" aria-label="ZielHub — página inicial">
+        <svg class="logomark logomark--rodape" aria-hidden="true" focusable="false"><use href="#zh-logo"></use></svg>
+      </a>
+      <p class="rodape-tagline">Agente de IA para Kommo CRM no WhatsApp</p>
+      <nav class="rodape-links">
+        <a href="https://www.youtube.com/@zielhub-official" target="_blank" rel="noopener">Canal no YouTube</a>
+        <a href="https://chat.whatsapp.com/GXGE6rYgojl85RM0e65grb" target="_blank" rel="noopener">Grupo no WhatsApp</a>
+        <a href="/cadastro">Criar conta</a>
+        <a href="/login">Entrar</a>
+      </nav>
+      <p class="rodape-legal">Não somos a Kommo. Kommo é marca da Kommo Inc., e a ZielHub é um produto independente que se integra ao Kommo CRM.</p>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+// Carrossel das telas. A tira já rola sozinha com scroll-snap; isto só
+// acrescenta setas, pontos e o contador. Se este script não rodar, a seção
+// continua utilizável — por isso os controles nascem daqui e não do HTML.
+(function () {
+  var trilho = document.getElementById('trilho');
+  if (!trilho) return;
+
+  var telas = Array.prototype.slice.call(trilho.querySelectorAll('.tela'));
+  var pontos = document.getElementById('pontos');
+  var contador = document.getElementById('contador');
+  var anterior = document.getElementById('anterior');
+  var proxima = document.getElementById('proxima');
+  var atual = 0;
+
+  telas.forEach(function (_, i) {
+    var b = document.createElement('button');
+    b.className = 'ponto';
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-label', 'Tela ' + (i + 1) + ' de ' + telas.length);
+    b.addEventListener('click', function () { irPara(i); });
+    pontos.appendChild(b);
+  });
+
+  function irPara(i) {
+    i = Math.max(0, Math.min(telas.length - 1, i));
+    trilho.scrollTo({ left: telas[i].offsetLeft - trilho.offsetLeft });
+    // Pinta na hora em vez de esperar a rolagem terminar: com scroll suave, o
+    // ouvinte de scroll só resolve algumas centenas de ms depois, e o contador
+    // ficava um passo atrás de quem clicou.
+    marcar(i);
+  }
+
+  function pintar() {
+    // Qual tela está mais perto do centro da janela de rolagem. É o que vale
+    // para o dedo e o trackpad, onde ninguém clicou em nada.
+    var centro = trilho.scrollLeft + trilho.clientWidth / 2;
+    var melhor = 0, menor = Infinity;
+    telas.forEach(function (t, i) {
+      var c = t.offsetLeft - trilho.offsetLeft + t.clientWidth / 2;
+      var d = Math.abs(c - centro);
+      if (d < menor) { menor = d; melhor = i; }
+    });
+    marcar(melhor);
+  }
+
+  function marcar(i) {
+    atual = i;
+    contador.textContent = (atual + 1) + ' / ' + telas.length;
+    anterior.disabled = atual === 0;
+    proxima.disabled = atual === telas.length - 1;
+    Array.prototype.forEach.call(pontos.children, function (p, i) {
+      p.setAttribute('aria-current', i === atual ? 'true' : 'false');
+    });
+  }
+
+  anterior.addEventListener('click', function () { irPara(atual - 1); });
+  proxima.addEventListener('click', function () { irPara(atual + 1); });
+
+  trilho.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); irPara(atual + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); irPara(atual - 1); }
+  });
+
+  var pendente;
+  trilho.addEventListener('scroll', function () {
+    window.clearTimeout(pendente);
+    pendente = window.setTimeout(pintar, 90);
+  }, { passive: true });
+
+  pintar();
+})();
+</script>
+
+<script>
+// Movimento da página. Três coisas valem mais que o efeito em si:
+//
+//   1. o estado escondido só existe se ESTE script rodar — a classe js-anima é
+//      a primeira coisa que ele faz. Página sem JS nasce inteira e legível;
+//   2. quem pediu menos movimento no sistema não recebe nenhum, e a checagem
+//      vem antes de qualquer observer;
+//   3. nada muda de tamanho: só opacidade e deslocamento. Reveal que muda
+//      altura empurra o conteúdo de baixo e o Core Web Vitals cobra em CLS.
+(function () {
+  var raiz = document.documentElement;
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (quieto || !('IntersectionObserver' in window)) {
+    // Sem observer não dá para revelar por rolagem, e revelar tudo na hora é
+    // melhor que deixar metade da página invisível.
+    return;
+  }
+
+  raiz.classList.add('js-anima');
+
+  // -------------------------------------------------- revelação por rolagem
+  var blocos = document.querySelectorAll('[data-anima]');
+  var olho = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('visivel');
+      olho.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+  blocos.forEach(function (b) { olho.observe(b); });
+
+  // O que já está na primeira tela aparece de imediato: animar o que o
+  // visitante JÁ está olhando é fazer a página parecer lenta.
+  requestAnimationFrame(function () {
+    blocos.forEach(function (b) {
+      if (b.getBoundingClientRect().top < window.innerHeight * 0.9) b.classList.add('visivel');
+    });
+  });
+
+  // -------------------------------------------------- a conversa se montando
+  var quadro = document.querySelector('.quadro');
+  var conversa = document.querySelector('.conversa');
+  if (!quadro || !conversa) return;
+
+  var falas = Array.prototype.slice.call(conversa.querySelectorAll('.fala'));
+  var montou = false;
+
+  function efeitosDe(fala) {
+    var proximo = fala.nextElementSibling;
+    return proximo && proximo.classList.contains('efeitos') ? proximo : null;
+  }
+
+  function montar() {
+    if (montou) return;
+    montou = true;
+    quadro.classList.add('montando');
+
+    var atraso = 0;
+    falas.forEach(function (fala, i) {
+      // Resposta do agente demora um pouco mais que a fala do lead: é o tempo
+      // de quem está lendo e decidindo, e é o que faz parecer conversa em vez
+      // de lista aparecendo.
+      var passo = fala.classList.contains('ia') ? 460 : 340;
+      atraso += i === 0 ? 0 : passo;
+
+      window.setTimeout(function () { fala.classList.add('entrou'); }, atraso);
+
+      var efeitos = efeitosDe(fala);
+      if (efeitos) {
+        var chips = Array.prototype.slice.call(efeitos.querySelectorAll('li'));
+        chips.forEach(function (chip, j) {
+          // O efeito no Kommo chega DEPOIS da mensagem. É a ordem real: o lead
+          // escreve, o agente entende, e só então o card se mexe.
+          window.setTimeout(function () { chip.classList.add('entrou'); }, atraso + 260 + j * 130);
+        });
+      }
+    });
+
+    window.setTimeout(function () { quadro.classList.remove('montando'); }, atraso + 900);
+  }
+
+  var olhoQuadro = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      montar();
+      olhoQuadro.disconnect();
+    });
+  }, { threshold: 0.25 });
+
+  olhoQuadro.observe(quadro);
+})();
+</script>
+
+<script>
+// Números do plano contando de zero. O HTML já nasce com o valor final
+// (197, 0,10) — é o que aparece sem JS e o que os crawlers leem. Só depois de
+// confirmar que o observer roda é que o número zera para subir; como a seção
+// de preço fica abaixo da dobra, ninguém vê essa troca acontecer.
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+
+  var numeros = Array.prototype.slice.call(document.querySelectorAll('.preco-num[data-alvo]'));
+  if (!numeros.length) return;
+
+  function formatar(valor, decimais) {
+    return decimais > 0
+      ? valor.toFixed(decimais).replace('.', ',')
+      : Math.round(valor).toString();
+  }
+
+  numeros.forEach(function (el) {
+    el.textContent = formatar(0, Number(el.getAttribute('data-decimais') || 0));
+  });
+
+  function subir(el) {
+    var alvo = Number(el.getAttribute('data-alvo'));
+    var decimais = Number(el.getAttribute('data-decimais') || 0);
+    var duracao = 900;
+    var inicio = null;
+
+    function quadro(t) {
+      if (inicio === null) inicio = t;
+      var progresso = Math.min(1, (t - inicio) / duracao);
+      // easeOutCubic: rápido no começo, assenta devagar no valor final —
+      // contador que só desacelera no fim lê como "chegando", não como robô.
+      var suavizado = 1 - Math.pow(1 - progresso, 3);
+      el.textContent = formatar(alvo * suavizado, decimais);
+      if (progresso < 1) requestAnimationFrame(quadro);
+    }
+    requestAnimationFrame(quadro);
+  }
+
+  var contadas = false;
+  var precos = document.querySelector('.precos');
+  if (!precos) return;
+
+  var olhoPrecos = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      if (!e.isIntersecting || contadas) return;
+      contadas = true;
+      numeros.forEach(subir);
+      olhoPrecos.disconnect();
+    });
+  }, { threshold: 0.4 });
+
+  olhoPrecos.observe(precos);
+})();
+</script>
+</body>
+</html>

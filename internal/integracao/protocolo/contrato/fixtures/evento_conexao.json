@@ -1,0 +1,12 @@
+{
+  "id": "conexao:123456789:conectada:1760620000",
+  "tipo": "conexao",
+  "conta_id": "9eb7497b-0750-4cd5-9013-e556f86f514d",
+  "conta_externa": "123456789",
+  "em": "2026-10-16T13:46:40Z",
+  "conexao": {
+    "status": "conectada",
+    "usuario": "TERRANOBRE_IMOVEIS",
+    "nome": "Terra Nobre Imóveis"
+  }
+}

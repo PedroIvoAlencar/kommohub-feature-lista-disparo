@@ -1,0 +1,87 @@
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  default: standard
+  enable:
+    - bodyclose      # resposta HTTP não fechada vaza conexão — falamos com 3 APIs externas
+    - contextcheck   # contexto perdido no meio da cadeia mata o cancelamento
+    - errorlint      # comparação de erro com == em vez de errors.Is
+    - gosec
+    - misspell
+    - nilerr
+    - noctx          # request HTTP sem contexto
+    - revive
+    - rowserrcheck
+    - sqlclosecheck
+    - unconvert
+    - unparam
+    - wastedassign
+
+  settings:
+    revive:
+      rules:
+        - name: exported
+          disabled: true   # a documentação aqui é em português e nem sempre começa com o nome
+    gosec:
+      excludes:
+        - G404   # math/rand aparece só em jitter de backoff, nunca em cripto
+    misspell:
+      # Identificadores de domínio são em português (CLAUDE.md). O misspell os lê
+      # como inglês errado — ensinamos os que aparecem como nome de campo/função,
+      # que não dá para renomear sem quebrar o domínio.
+      ignore-rules:
+        - argumentos
+        - validade
+        - clientes
+        - condicional
+        - autor
+        - respondendo
+        - correspondente
+        - presentes
+        - momento
+        - momentos
+        - informativo
+        - substituto
+        - decorativos
+        - conversacional
+        - comando
+        - eles
+        - variantes
+        - transcrito
+        - convers
+        - transfere
+        - candidatas
+        - definitivo
+        - duplicatas
+        - problemas
+        - inferir
+        - progresso
+        - exponencial
+        - resolvendo
+        - controles
+        - intencional
+
+  exclusions:
+    rules:
+      # Testes podem ser mais soltos.
+      - path: _test\.go
+        linters: [gosec, unparam, bodyclose, noctx]
+      # Código gerado do OpenAPI e do sqlc não é nosso para arrumar.
+      - path: (api/gen|/gen/)
+        linters: [revive, unparam, gosec, errorlint]
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/agenciabs7/kommohub
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0

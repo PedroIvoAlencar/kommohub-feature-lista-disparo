@@ -1,0 +1,250 @@
+name: CI
+
+# Nenhum job daqui toca a AWS: o Terraform é validado com -backend=false e a
+# imagem é construída sem push. Isso é de propósito — CI roda em pull request,
+# inclusive de fork, e não deve ter credencial de nuvem alguma.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Padrão do repositório: leitura e nada mais. Cada job que precisar de algo
+# além disso declara explicitamente.
+permissions:
+  contents: read
+
+concurrency:
+  # Um CI por ref. Push novo na mesma branch cancela o anterior; em main o
+  # cancelamento também vale, porque o deploy depende do CI do último commit.
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GO_VERSION: "1.26"
+  NODE_VERSION: "24"
+  TERRAFORM_VERSION: "1.15.8"
+
+jobs:
+  # ================================================================= Go
+  go:
+    name: Go
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    permissions:
+      contents: read
+
+    # Postgres e Redis de verdade, como manda a §4.1 do plano. O testcontainers
+    # também funciona no runner (há Docker disponível), mas subir os serviços
+    # aqui evita pagar o start de container em cada pacote de teste.
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: kommohub
+          POSTGRES_PASSWORD: kommohub
+          POSTGRES_DB: kommohub_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U kommohub -d kommohub_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+    env:
+      DATABASE_URL: postgres://kommohub:kommohub@localhost:5432/kommohub_test?sslmode=disable
+      # Os testes de banco leem ESTA variável, não DATABASE_URL. Sem ela, os 21
+      # `_SimulacaoComBanco` pulavam em silêncio e o CI ficava verde sem
+      # exercitar nada — inclusive o teste que pegaria o bug da replicação.
+      VARREDURA_TEST_DB: postgres://kommohub:kommohub@localhost:5432/kommohub_test?sslmode=disable
+      REDIS_ADDR: localhost:6379
+      REDIS_DB: "0"
+      APP_ENV: test
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          # Cache de módulos e de build, chaveado por go.sum.
+          cache: true
+          cache-dependency-path: go.sum
+
+      - name: Baixa as dependências
+        run: go mod download
+
+      - name: Carrega o schema de produção no Postgres de teste
+        # O MESMO arquivo que o sqlc.yaml declara como fonte do schema. O serviço
+        # sobe vazio, e os testes de banco esperam as tabelas do v1 — sem este
+        # passo eles falham na primeira consulta.
+        run: psql "$VARREDURA_TEST_DB" -v ON_ERROR_STOP=1 -f schema/producao/001_schema_v1.sql
+
+      - name: go vet
+        run: go vet ./...
+
+      - name: golangci-lint
+        uses: golangci/golangci-lint-action@v8
+        with:
+          version: latest
+          args: --timeout=5m
+
+      - name: Build
+        run: go build ./...
+
+      - name: Testes com detector de corrida
+        # -race é o que pega o bug caro deste projeto: o pipeline de turno de
+        # IA mexe em estado compartilhado entre goroutines de webhook e worker.
+        run: go test ./... -race -count=1
+
+  # ================================================================= Web
+  web:
+    name: Web
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    permissions:
+      contents: read
+
+    defaults:
+      run:
+        working-directory: web
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: npm ci
+        run: npm ci
+
+      - name: typecheck
+        run: npm run typecheck
+
+      - name: lint
+        run: npm run lint
+
+      - name: test
+        run: npm run test
+
+      - name: build
+        # `npm run build` já roda tsc --noEmit antes do vite build; o passo
+        # typecheck separado existe para o erro aparecer no job certo.
+        run: npm run build
+
+  # ================================================================= OpenAPI
+  openapi:
+    name: OpenAPI
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: redocly lint
+        # Mesmo comando do `make validate`, para não divergir do que o dev roda.
+        # O contrato é a fonte da verdade dos dois lados (§4.1 do plano): se
+        # ele não valida, o código gerado em Go e em TypeScript não vale nada.
+        run: npx --yes @redocly/cli lint api/openapi.yaml
+
+  # ================================================================= Terraform
+  terraform:
+    name: Terraform (${{ matrix.dir }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    permissions:
+      contents: read
+
+    strategy:
+      fail-fast: false
+      matrix:
+        dir:
+          - bootstrap
+          - environments/staging
+          - environments/prod
+
+    defaults:
+      run:
+        working-directory: deploy/terraform/${{ matrix.dir }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TERRAFORM_VERSION }}
+          # Sem o wrapper, a saída dos comandos não vem embrulhada em stdout
+          # formatado — importante para os passos que leem `terraform output`.
+          terraform_wrapper: false
+
+      - name: fmt -check
+        working-directory: deploy/terraform
+        run: terraform fmt -check -recursive
+
+      - name: init (sem backend)
+        # -backend=false: valida a configuração sem tocar no state e, portanto,
+        # sem precisar de credencial AWS nenhuma neste workflow.
+        run: terraform init -backend=false -input=false
+
+      - name: validate
+        run: terraform validate -no-color
+
+  # ================================================================= Docker
+  docker:
+    name: Docker build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build da imagem (sem push)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          target: runtime
+          push: false
+          # O deploy usa exatamente este alvo e esta plataforma; construir aqui
+          # garante que um Dockerfile quebrado não chegue na main.
+          platforms: linux/amd64
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

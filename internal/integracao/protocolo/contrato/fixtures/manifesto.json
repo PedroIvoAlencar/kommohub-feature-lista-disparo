@@ -1,0 +1,36 @@
+{
+  "slug": "mercadolivre",
+  "nome": "Mercado Livre",
+  "descricao": "Perguntas dos anúncios, mensagens pós-venda, pedidos e anúncios como catálogo.",
+  "versao": "1",
+  "capacidades": {
+    "canal": {
+      "threads": [
+        {
+          "tipo": "pergunta",
+          "publica": true,
+          "resposta_unica": true,
+          "uma_mensagem_por_vez": false,
+          "max_caracteres": 2000,
+          "so_latin1": false,
+          "aceita_midia": false,
+          "empresa_inicia": false,
+          "automacoes": false
+        },
+        {
+          "tipo": "pos_venda",
+          "publica": false,
+          "resposta_unica": false,
+          "uma_mensagem_por_vez": true,
+          "max_caracteres": 350,
+          "so_latin1": true,
+          "aceita_midia": false,
+          "empresa_inicia": false,
+          "automacoes": true
+        }
+      ]
+    },
+    "leads": true,
+    "catalogo": true
+  }
+}

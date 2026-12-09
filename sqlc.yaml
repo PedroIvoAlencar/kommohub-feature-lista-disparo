@@ -1,0 +1,87 @@
+version: "2"
+
+# O schema é o do banco que está EM PRODUÇÃO, não as migrations da v2.
+#
+# A decisão é replicar o sistema atual primeiro e melhorar depois, então a v2
+# roda contra as 29 tabelas que já existem. As migrations em migrations/
+# descrevem o schema ALVO (multi-tenancy com RLS, particionamento, custo de IA)
+# e ficam paradas até a fase de melhoria — ver docs/decisoes.md.
+sql:
+  - engine: postgresql
+    schema: "schema/producao"
+    queries: "internal/adapter/postgres/queries-v1"
+    gen:
+      go:
+        package: "dbv1"
+        out: "internal/adapter/postgres/dbv1"
+        sql_package: "pgx/v5"
+        emit_json_tags: false
+        emit_pointers_for_null_types: true
+        emit_interface: true
+        emit_empty_slices: true
+        overrides:
+          - db_type: "uuid"
+            go_type: "github.com/google/uuid.UUID"
+          - db_type: "timestamptz"
+            go_type: "time.Time"
+          - db_type: "jsonb"
+            go_type: "encoding/json.RawMessage"
+
+  # O serviço do Mercado Livre: schema próprio (integracao_mercadolivre), com
+  # migrations e queries dele. O núcleo não importa este pacote.
+  - engine: postgresql
+    schema: "internal/integracao/mercadolivre/sql"
+    queries: "internal/integracao/mercadolivre/consultas"
+    gen:
+      go:
+        package: "banco"
+        out: "internal/integracao/mercadolivre/banco"
+        sql_package: "pgx/v5"
+        emit_json_tags: false
+        emit_pointers_for_null_types: true
+        emit_empty_slices: true
+        overrides:
+          - db_type: "uuid"
+            go_type: "github.com/google/uuid.UUID"
+          - db_type: "timestamptz"
+            go_type: "time.Time"
+          - db_type: "jsonb"
+            go_type: "encoding/json.RawMessage"
+        rename:
+          integracao_mercadolivre_app: App
+          integracao_mercadolivre_conexo: Conexao
+          integracao_mercadolivre_eventos_saida: EventoSaida
+          integracao_mercadolivre_notificaco: Notificacao
+          integracao_mercadolivre_oauth_pendente: AutorizacaoPendente
+          integracao_mercadolivre_envio: Envio
+          integracao_mercadolivre_compradore: Comprador
+          integracao_mercadolivre_anuncio: Anuncio
+          integracao_mercadolivre_pacote: Pacote
+          integracao_mercadolivre_catalogo: ItemDoCatalogo
+
+  # O serviço da OLX: schema próprio (integracao_olx), com migrations e
+  # queries dele. O núcleo não importa este pacote.
+  - engine: postgresql
+    schema: "internal/integracao/olx/sql"
+    queries: "internal/integracao/olx/consultas"
+    gen:
+      go:
+        package: "banco"
+        out: "internal/integracao/olx/banco"
+        sql_package: "pgx/v5"
+        emit_json_tags: false
+        emit_pointers_for_null_types: true
+        emit_empty_slices: true
+        overrides:
+          - db_type: "uuid"
+            go_type: "github.com/google/uuid.UUID"
+          - db_type: "timestamptz"
+            go_type: "time.Time"
+          - db_type: "jsonb"
+            go_type: "encoding/json.RawMessage"
+        rename:
+          integracao_olx_app: App
+          integracao_olx_conexo: Conexao
+          integracao_olx_eventos_saida: EventoSaida
+          integracao_olx_entrada: Entrada
+          integracao_olx_oauth_pendente: AutorizacaoPendente

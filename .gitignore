@@ -1,0 +1,56 @@
+# binaries
+/bin/
+/tmp/
+*.exe
+
+# env
+.env
+.env.local
+*.pem
+*.key
+
+# go
+vendor/
+coverage.out
+
+# node
+node_modules/
+web/dist/
+.vite/
+
+# generated code (checked in on purpose — see docs/ADR-0002)
+# api/gen/ and web/src/api/gen/ ARE committed
+
+# terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!example.tfvars
+# .terraform.lock.hcl É VERSIONADO de propósito: ele fixa as versões dos
+# providers, do mesmo jeito que o go.sum e o package-lock.json. Sem ele, o CI
+# pode resolver uma versão do provider AWS diferente da que o dev testou.
+
+# os / editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/settings.json
+
+# artefatos da verificação contra produção
+.prod-api-task
+.prod-api-ip
+docker-compose.producao.yml
+bin/api-amd64
+
+# binários soltos de go build ./cmd/<x>/ na raiz
+/api
+/worker
+/migrate
+/uazapistub
+/diag*
+cover.out
+
+# Saída da banca de modelos: conversas reais (mascaradas) — não entram no git.
+/banca-*.log
+/banca-*.html

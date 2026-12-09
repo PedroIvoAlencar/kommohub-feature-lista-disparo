@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="ZielHub — atendimento com IA sobre o Kommo CRM e WhatsApp."
+    />
+    <!-- Painel autenticado: não há SEO a preservar, e não queremos indexação. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- PWA: instalável na tela inicial; o service worker (sw.js) nunca toca
+         /api e serve navegação network-first — deploy novo entra sempre. -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#4F46E5" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ZielHub" />
+    <title>ZielHub</title>
+    <script>
+      // Aplica o tema antes da primeira pintura para não haver flash de tema
+      // claro em quem usa escuro. Espelha src/lib/theme.tsx.
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('kh_theme')
+          var dark =
+            stored === 'dark' ||
+            ((!stored || stored === 'system') &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.classList.toggle('dark', dark)
+        } catch (_) {
+          /* localStorage bloqueado: segue no tema claro */
+        }
+      })()
+    </script>
+  </head>
+  <body class="h-full">
+    <div id="root" class="h-full"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

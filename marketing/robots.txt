@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kommohub.zielhub.com/sitemap.xml
+
+# A LP também existe em /lp dentro da imagem; o endereço público é a raiz.
+Disallow: /lp/

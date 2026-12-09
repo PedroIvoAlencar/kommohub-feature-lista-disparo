@@ -1,0 +1,16 @@
+.git
+.github
+node_modules
+web/node_modules
+web/dist
+deploy
+docs
+# O retrato da v1 e o arquivo que o embute voltam para o contexto: o migrador
+# carrega a base numa instalação nova (docs/embed.go).
+!docs/schema-producao-v1.sql
+!docs/embed.go
+bin
+tmp
+*.md
+.env*
+coverage.out

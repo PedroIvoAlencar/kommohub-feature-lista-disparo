@@ -1,0 +1,29 @@
+{
+  "id": "pergunta:13457123",
+  "tipo": "mensagem",
+  "conta_id": "9eb7497b-0750-4cd5-9013-e556f86f514d",
+  "conta_externa": "123456789",
+  "em": "2026-10-16T13:41:00Z",
+  "mensagem": {
+    "id": "pergunta:13457123",
+    "direcao": "entrada",
+    "de": {
+      "id": "987654321",
+      "usuario": "joao.compras88"
+    },
+    "thread": {
+      "tipo": "pergunta",
+      "id": "13457123"
+    },
+    "texto": "Aceita financiamento pela Caixa? Tem escritura?",
+    "contexto": {
+      "item_id": "MLB4012345678",
+      "titulo": "Chácara 1.850 m² · Serra Azul (TN-362)",
+      "preco": 79900,
+      "moeda": "BRL",
+      "estoque": 1,
+      "link": "https://produto.mercadolivre.com.br/MLB-4012345678",
+      "miniatura": "https://http2.mlstatic.com/D_123-I.jpg"
+    }
+  }
+}

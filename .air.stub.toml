@@ -1,0 +1,21 @@
+# Hot reload do stub do uazapi. Usado só pelo docker-compose.
+root = "."
+tmp_dir = "tmp"
+
+[build]
+  cmd = "go build -o ./tmp/uazapistub ./cmd/uazapistub"
+  bin = "./tmp/uazapistub"
+  include_ext = ["go"]
+  include_dir = ["cmd/uazapistub", "internal/platform"]
+  exclude_dir = ["tmp", "web", "deploy", "bin", "docs", "migrations"]
+  exclude_regex = ["_test\\.go"]
+  delay = 300
+  stop_on_error = false
+  send_interrupt = true
+  kill_delay = "2s"
+
+[log]
+  time = true
+
+[misc]
+  clean_on_exit = true
